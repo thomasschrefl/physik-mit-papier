@@ -1,0 +1,39 @@
+[workspace]
+name = "physik-mit-papier"
+version = "0.1.0"
+description = "Begleitende Physik-Simulationen zum Buch Physik mit Papier"
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tasks]
+sim-notizbloecke = "python simulations/notizbloecke_sim.py"
+sim-luftdruck-zeitung = "python simulations/luftdruck_zeitung_sim.py"
+sim-papierbruecke = "python simulations/papierbruecke_sim.py"
+sim-balance-vogel = "python simulations/balance_vogel_sim.py"
+sim-zauber-herzen = "python simulations/zauber_herzen_sim.py"
+sim-spiralfeder = "python simulations/spiralfeder_sim.py"
+sim-weltraum-faltung = "python simulations/weltraum_faltung_sim.py"
+sim-papierpferd = "python simulations/papierpferd_sim.py"
+sim-papierkreisel = "python simulations/papierkreisel_sim.py"
+sim-schraubenquader = "python simulations/schraubenquader_sim.py"
+sim-papierzelt = "python simulations/papierzelt_sim.py"
+sim-ringfluegel = "python simulations/ringfluegel_sim.py"
+sim-becher-gleiter = "python simulations/becher_gleiter_sim.py"
+sim-bumerang = "python simulations/bumerang_sim.py"
+sim-tumblewing = "python simulations/tumblewing_sim.py"
+sim-seerose = "python simulations/seerose_sim.py"
+sim-seifenboot = "python simulations/seifenboot_sim.py"
+sim-papiertaenzer = "python simulations/papiertaenzer_sim.py"
+sim-papier-wurm = "python simulations/papier_wurm_sim.py"
+sim-knalltuete = "python simulations/knalltuete_sim.py"
+sim-erdbeben-ringe = "python simulations/erdbeben_ringe_sim.py"
+sim-zwirbel-kino = "python simulations/zwirbel_kino_sim.py"
+sim-farbscheibe = "python simulations/farbscheibe_sim.py"
+sim-papierdrache = "python simulations/papierdrache_sim.py"
+generate-plots = "python simulations/notizbloecke_sim.py --save-svg && python simulations/luftdruck_zeitung_sim.py --save-svg && python simulations/papierbruecke_sim.py --save-svg && python simulations/balance_vogel_sim.py --save-svg && python simulations/zauber_herzen_sim.py --save-svg && python simulations/spiralfeder_sim.py --save-svg && python simulations/weltraum_faltung_sim.py --save-svg && python simulations/papierpferd_sim.py --save-svg && python simulations/papierkreisel_sim.py --save-svg && python simulations/schraubenquader_sim.py --save-svg && python simulations/papierzelt_sim.py --save-svg && python simulations/ringfluegel_sim.py --save-svg && python simulations/becher_gleiter_sim.py --save-svg && python simulations/bumerang_sim.py --save-svg && python simulations/tumblewing_sim.py --save-svg && python simulations/seerose_sim.py --save-svg && python simulations/seifenboot_sim.py --save-svg && python simulations/papiertaenzer_sim.py --save-svg && python simulations/papier_wurm_sim.py --save-svg && python simulations/knalltuete_sim.py --save-svg && python simulations/erdbeben_ringe_sim.py --save-svg && python simulations/zwirbel_kino_sim.py --save-svg && python simulations/farbscheibe_sim.py --save-svg && python simulations/papierdrache_sim.py --save-svg"
+
+[dependencies]
+python = ">=3.11,<3.13"
+numpy = ">=1.26,<3"
+scipy = ">=1.12,<2"
+matplotlib = ">=3.8,<4"
