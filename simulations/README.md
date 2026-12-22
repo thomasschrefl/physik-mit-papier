@@ -1,6 +1,6 @@
 # Python-Simulationslabor zu „Physik mit Papier“
 
-Dieser Ordner enthält die 24 begleitenden Python-Simulationsprogramme für den **Anhang für Physikstudent\*innen**. Jedes Skript löst die physikalischen Modellgleichungen des jeweiligen Papier-Experiments numerisch, gibt die wichtigsten Kennzahlen im Terminal aus und stellt die Dynamik visuell dar.
+Dieser Ordner enthält die 24 begleitenden Python-Simulationsprogramme für **Anhang A (Vertiefung für Neugierige)**. Jedes Skript löst die physikalischen Modellgleichungen des jeweiligen Papier-Experiments numerisch, gibt die wichtigsten Kennzahlen im Terminal aus und stellt die Dynamik visuell dar.
 
 ## Umgebung einrichten (mit Pixi)
 
@@ -89,7 +89,7 @@ pixi run python simulations/papiertaenzer_sim.py --mode jumper --surface metal -
 pixi run sim-papier-wurm
 pixi run python simulations/papier_wurm_sim.py --angle 45 --temp 20
 
-# 20. Die laute Papier-Knalltüte (Faltgeometrie, Fallschirm-Stopp & akustischer Druckpuls)
+# 20. Der laute Papier-Knaller (Faltgeometrie, Fallschirm-Stopp & akustischer Druckpuls)
 pixi run sim-knalltuete
 pixi run python simulations/knalltuete_sim.py --size A3 --paper news
 

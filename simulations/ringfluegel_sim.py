@@ -694,7 +694,7 @@ def run_interactive_or_headless(p: HoopGliderParams) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Simulation des Tandem-Ringflügel-Gleiters (Hoop Glider)")
     parser.add_argument("--trim-mass", type=float, default=0.13, help="Nasen-Trimmbandmasse [g] (Standard: 0.13)")
-    parser.add_argument("--straw-mass", type=float, default=0.52, help="Trinkhalmmasse [g] (Standard: 0.52)")
+    parser.add_argument("--straw-mass", type=float, default=0.52, help="Strohhalmmasse [g] (Standard: 0.52)")
     parser.add_argument("--grammage", type=float, default=130.0, help="Papier-Flächenmasse [g/m^2] (Standard: 130)")
     parser.add_argument("--speed", type=float, default=4.50, help="Abwurfgeschwindigkeit V_0 [m/s] (Standard: 4.5)")
     parser.add_argument("--height", type=float, default=1.50, help="Abwurfhöhe h_0 [m] (Standard: 1.50)")

@@ -253,11 +253,11 @@ def save_book_figure(svg_path: Path) -> None:
     fig.patch.set_facecolor("white")
 
     # --- LINKS: Zeitverlauf Dachwinkel theta(t) für alle Varianten + 45°-Separatrix ---
-    ax1.axvspan(0.15, 1.05, color="#ffedd5", alpha=0.65, label="Puste-Intervall (0,15–1,05 s)")
+    ax1.axvspan(0.15, 1.05, color="#ffedd5", alpha=0.65, label="Blas-Intervall (0,15–1,05 s)")
     ax1.axhline(45.0, color="#64748b", linestyle=":", linewidth=1.2, label="45°-Volumenmaximum (dV/dθ = 0)")
 
     ax1.plot(res_flat.t, res_flat.theta_deg, color="#ea580c", linewidth=2.2, label="Flaches Zelt (80 g/m², Mund)")
-    ax1.plot(res_straw.t, res_straw.theta_deg, color="#2563eb", linestyle="--", linewidth=1.8, label="Trinkhalm-Düse (d₀ = 6 mm, 24 m/s)")
+    ax1.plot(res_straw.t, res_straw.theta_deg, color="#2563eb", linestyle="--", linewidth=1.8, label="Strohhalm-Düse (d₀ = 6 mm, 24 m/s)")
     ax1.plot(res_steep.t, res_steep.theta_deg, color="#059669", linewidth=2.1, label="Steiles Turm-Zelt (θ₀ = 61° > 45°)")
     ax1.plot(res_card.t, res_card.theta_deg, color="#7c3aed", linestyle="-.", linewidth=1.7, label="Tonkarton (220 g/m², κ_c ∝ h²)")
     ax1.plot(res_cloth.t, res_cloth.theta_deg, color="#94a3b8", linestyle=":", linewidth=1.9, label="Tischdecke (μ = 0,75: Selbsthemmung)")
@@ -321,7 +321,7 @@ def save_book_figure(svg_path: Path) -> None:
     ax2.axvspan(45.0, 88.0, color="#ecfdf5", alpha=0.50)
 
     ax2.plot(th_grid_deg, qp_mouth_mnm, color="#ea580c", linewidth=2.2, label="Gespitzte Lippen (13 mm, 16 m/s)")
-    ax2.plot(th_grid_deg, qp_straw_mnm, color="#2563eb", linestyle="--", linewidth=1.9, label="Trinkhalm-Düse (6 mm, 24 m/s)")
+    ax2.plot(th_grid_deg, qp_straw_mnm, color="#2563eb", linestyle="--", linewidth=1.9, label="Strohhalm-Düse (6 mm, 24 m/s)")
     ax2.plot(th_grid_deg, qp_hauch_mnm, color="#64748b", linestyle="-.", linewidth=1.7, label="Offener Hauch (28 mm, 3,5 m/s)")
 
     # Reibungs-Selbsthemmungsgrenzen markieren
@@ -357,9 +357,9 @@ def run_interactive(params: TentParams) -> None:
         f"Papierzelt ({params.grammage:.0f} g/m², m = {res.mass_g:.2f} g, kappa_c = {res.kappa_c_mn:.2f} mN/rad):\n"
         f"  Startwinkel:        theta_start = {res.theta_init_deg:.1f}° (Breite {200*params.wing_s*np.cos(np.radians(res.theta_init_deg)):.1f} cm, "
         f"Höhe {100*params.wing_s*np.sin(np.radians(res.theta_init_deg)):.1f} cm)\n"
-        f"  Während des Pustens: min = {res.theta_min_blow_deg:.1f}°, max = {res.theta_max_blow_deg:.1f}°, "
+        f"  Während des Blasens: min = {res.theta_min_blow_deg:.1f}°, max = {res.theta_max_blow_deg:.1f}°, "
         f"max. Unterdruck = {res.dp_mean_pa.max():.2f} Pa\n"
-        f"  Nach dem Pusten:    theta_ende  = {res.theta_final_deg:.1f}°"
+        f"  Nach dem Blasen:    theta_ende  = {res.theta_final_deg:.1f}°"
     )
 
     if matplotlib.get_backend().lower() == "agg":
@@ -429,7 +429,7 @@ def main() -> None:
         # Zusätzlich Kennzahlen aller Varianten für Konsistenzprüfung ausgeben
         for lbl, kw in [
             ("Flach (80g, Mund 13mm, 16m/s)", dict(theta_rest_deg=34.0, jet_diam_mm=13.0, jet_speed=16.0, mu_table=0.22)),
-            ("Trinkhalm (80g, 6mm, 24m/s)", dict(theta_rest_deg=34.0, jet_diam_mm=6.0, jet_speed=24.0, mu_table=0.22)),
+            ("Strohhalm (80g, 6mm, 24m/s)", dict(theta_rest_deg=34.0, jet_diam_mm=6.0, jet_speed=24.0, mu_table=0.22)),
             ("Offener Hauch (28mm, 3.45m/s)", dict(theta_rest_deg=34.0, jet_diam_mm=28.0, jet_speed=3.45, mu_table=0.22)),
             ("Steiles Zelt (theta_r=62°)", dict(theta_rest_deg=62.0, jet_diam_mm=13.0, jet_speed=16.0, mu_table=0.22)),
             ("Tonkarton (220 g/m²)", dict(theta_rest_deg=34.0, grammage=220.0, jet_diam_mm=13.0, jet_speed=16.0, mu_table=0.22)),

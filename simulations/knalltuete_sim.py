@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-knalltuete_sim.py — Simulation zu Experiment Nr. 20: Die laute Papier-Knalltüte
+knalltuete_sim.py — Simulation zu Experiment Nr. 20: Der laute Papier-Knaller
 
 Modelliert die exakte DIN-sqrt(2)-Origami-Geometrie der Doppelkammer-Knalltüte,
 die nichtlineare Euler-Lagrange-Entfaltungsdynamik mit bistabiler Lechenault-Falzbarriere
@@ -391,7 +391,7 @@ def save_book_figure(svg_path: Path) -> None:
 
     ax1.plot(res_a4.t * 1e3, res_a4.theta_deg, color="#7c3aed", linewidth=2.3, label="DIN A4 Kopierpapier (14 m/s)")
     ax1.plot(res_a3.t * 1e3, res_a3.theta_deg, color="#059669", linestyle="-.", linewidth=2.0, label="DIN A3 Zeitung (48 g/m², 14 m/s)")
-    ax1.plot(res_a5.t * 1e3, res_a5.theta_deg, color="#2563eb", linestyle="--", linewidth=1.8, label="DIN A5 Mini-Tüte (14 m/s)")
+    ax1.plot(res_a5.t * 1e3, res_a5.theta_deg, color="#2563eb", linestyle="--", linewidth=1.8, label="DIN A5 Mini-Knaller (14 m/s)")
     ax1.plot(res_card.t * 1e3, res_card.theta_deg, color="#ea580c", linewidth=1.9, label="Zeichenkarton (250 g/m², klemmt)")
     ax1.plot(res_slow.t * 1e3, res_slow.theta_deg, color="#64748b", linestyle=":", linewidth=1.8, label="DIN A4 langsamer Schwung (6 m/s)")
 
@@ -533,7 +533,7 @@ def run_interactive(params: PopperParams) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Simulation: Die laute Papier-Knalltüte")
+    parser = argparse.ArgumentParser(description="Simulation: Der laute Papier-Knaller")
     parser.add_argument("--size", choices=["A5", "A4", "A3"], default="A4", help="DIN-Papierformat (Standard: A4)")
     parser.add_argument(
         "--paper",

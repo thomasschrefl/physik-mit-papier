@@ -374,7 +374,7 @@ def save_publication_svg(svg_path: Path) -> None:
         color="#ea580c",
         lw=2.0,
         ls="-.",
-        label="Freier Gleitflug ohne Pappe (37,4°)",
+        label="Freier Gleitflug ohne Kartonplatte (37,4°)",
     )
     ax1.plot(
         res_noears.x,
@@ -446,7 +446,7 @@ def save_publication_svg(svg_path: Path) -> None:
         color="#92400e",
         lw=4.2,
         solid_capstyle="round",
-        label="52°-Pappe (L_p = 40 cm)",
+        label="52°-Kartonplatte (L_p = 40 cm)",
     )
 
     # Relativbahn (x - x_p, z - z_p) ab Wellenkontakt t >= 0.25 s bis zum stabilen Fixpunkt
@@ -467,8 +467,8 @@ def save_publication_svg(svg_path: Path) -> None:
     )
 
     ax2.set_title("B. Aufwindwelle w_z(Δx, Δz) & stabile Surftasche", fontweight="bold", color="#0f172a")
-    ax2.set_xlabel("Abstand Δx zum Pappen-Zentrum [cm]")
-    ax2.set_ylabel("Höhe Δz über Pappen-Zentrum [cm]")
+    ax2.set_xlabel("Abstand Δx zur Karton-Mitte [cm]")
+    ax2.set_ylabel("Höhe Δz über Karton-Mitte [cm]")
     ax2.set_xlim(-23.0, 27.0)
     ax2.set_ylim(-19.0, 33.0)
     ax2.legend(loc="lower right", fontsize=6.4, framealpha=0.94, edgecolor="#cbd5e1")
@@ -507,7 +507,7 @@ def print_variant_table() -> None:
 
 
 def run_interactive(p: TumblewingParams) -> None:
-    """Startet eine interaktive Live-Animation des wirbelnden Tumblewings vor der schrägen Pappe."""
+    """Startet eine interaktive Live-Animation des wirbelnden Tumblewings vor der schrägen Kartonplatte."""
     if matplotlib.get_backend().lower() == "agg":
         return
     res = simulate_tumblewing(p)
@@ -522,7 +522,7 @@ def run_interactive(p: TumblewingParams) -> None:
     ax1.plot(res.x, res.z, color="#bbf7d0", lw=2.0, label="Flugbahn z(x)")
     (trail_ln,) = ax1.plot([], [], color="#059669", lw=2.4)
     (wing_ln,) = ax1.plot([], [], color="#ea580c", lw=3.2)
-    (board_ln,) = ax1.plot([], [], color="#92400e", lw=4.5, label="Schräge Pappe")
+    (board_ln,) = ax1.plot([], [], color="#92400e", lw=4.5, label="Schräge Kartonplatte")
 
     ax1.set_xlim(-0.25, max(2.2, float(res.x.max()) + 0.35))
     ax1.set_ylim(0.0, 1.70)
@@ -566,9 +566,9 @@ def run_interactive(p: TumblewingParams) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Autorotations- und Aufwindwellen-Simulation des Papier-Tumblewings")
     parser.add_argument("--grammage", type=float, default=80.0, help="Papier-Flächengewicht [g/m²] (z. B. 80 oder 42)")
-    parser.add_argument("--walk-speed", type=float, default=1.00, help="Gehtempo U_p der Pappe [m/s] (0 = Freiflug)")
+    parser.add_argument("--walk-speed", type=float, default=1.00, help="Gehtempo U_p der Kartonplatte [m/s] (0 = Freiflug)")
     parser.add_argument("--flap-angle", type=float, default=60.0, help="S-Kanten-Knickwinkel beta [Grad] (0 = platt)")
-    parser.add_argument("--board-angle", type=float, default=52.0, help="Neigungswinkel alpha_p der Pappe [Grad]")
+    parser.add_argument("--board-angle", type=float, default=52.0, help="Neigungswinkel alpha_p der Kartonplatte [Grad]")
     parser.add_argument("--no-ears", action="store_true", help="Seiten-Ohren flach aufklappen (3D-Randverlust)")
     parser.add_argument("--save-svg", action="store_true", help="Speichert Buch-Grafik unter assets/svg/student/")
     args = parser.parse_args()

@@ -430,7 +430,7 @@ def save_publication_svg(svg_path: Path) -> None:
     ax1_r.set_ylim(0.0, 48.0)
 
     ax1.set_title("A. Sprint vs. Ausdauer (Schüssel Ø 30 cm)", fontweight="bold", color="#0f172a")
-    ax1.set_xlabel("Zeit nach Spüli-Kontakt t [s]")
+    ax1.set_xlabel("Zeit nach Spülmittel-Kontakt t [s]")
     ax1.set_ylabel("Bootsgeschwindigkeit U(t) [cm/s]")
     ax1.set_xlim(0.0, t_end)
     ax1.set_ylim(-0.5, 22.5)
@@ -523,7 +523,7 @@ def print_variant_table() -> None:
         ("3. Boot 3 Schmal   (w=2 mm)", make_boat_preset("narrow")),
         ("4. Boot 4 Spinner  (w=4 mm S)", make_boat_preset("spinner")),
         ("5. Totes Wasser (2. Start)", make_boat_preset("standard", pre_contaminated=True)),
-        ("6. Überdosis Spüli", make_boat_preset("overdose")),
+        ("6. Überdosis Spülmittel", make_boat_preset("overdose")),
     ]
     for name, p in variants:
         r = simulate_seifenboot(p, t_max=12.0)

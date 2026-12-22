@@ -1,9 +1,9 @@
 # Physik mit Papier – Python-Simulationslabor & Druckvorlagen
 
-Begleit-Repository zum Experimentier- und Physikbuch **„Physik mit Papier“** (24 überraschende Freihand-Experimente in 6 Erlebnis-Welten – mit kindgerechtem Hauptteil und theoretischer Vertiefung für Physikstudent\*innen, Lehrkräfte und Neugierige).
+Begleit-Repository zum Experimentier- und Physikbuch **„Physik mit Papier“** (24 überraschende Freihand-Experimente in 6 Erlebnis-Welten – mit kindgerechtem Hauptteil und theoretischer *Vertiefung für Neugierige*).
 
 Dieses Repository enthält:
-1. **[`simulations/`](simulations/)** – alle **24 interaktiven Python-Simulationsprogramme** aus dem *Anhang für Physikstudent\*innen* (inkl. numerischer Modellgleichungen, Live-Animationen und Parameterstudien über die Kommandozeile).
+1. **[`simulations/`](simulations/)** – alle **24 interaktiven Python-Simulationsprogramme** aus *Anhang A – Vertiefung für Neugierige* (inkl. numerischer Modellgleichungen, Live-Animationen und Parameterstudien über die Kommandozeile).
 2. **[`vorlagen/`](vorlagen/)** *(falls enthalten)* – die maßstabsgetreuen **1:1-Ausschneidebögen** (Anhang B1 für `90 g/m²` Normalpapier und Anhang B2 für `250 g/m²` Karton) zum Nachdrucken für zu Hause, Schule und Unterricht.
 
 ---
@@ -49,7 +49,7 @@ Ausführliche Beispiel-Aufrufe mit physikalischen Parametern zu allen 24 Experim
 | 17 | 5. Wasser & Elektro | Das Raketen-Seifenboot (Marangoni) | `pixi run sim-seifenboot` | [`seifenboot_sim.py`](simulations/seifenboot_sim.py) |
 | 18 | 5. Wasser & Elektro | Elektro-Papiertänzer | `pixi run sim-papiertaenzer` | [`papiertaenzer_sim.py`](simulations/papiertaenzer_sim.py) |
 | 19 | 5. Wasser & Elektro | Lebendiger Papier-Wurm (Hygro-Bimetall) | `pixi run sim-papier-wurm` | [`papier_wurm_sim.py`](simulations/papier_wurm_sim.py) |
-| 20 | 6. Krach & Optik | Die laute Papier-Knalltüte | `pixi run sim-knalltuete` | [`knalltuete_sim.py`](simulations/knalltuete_sim.py) |
+| 20 | 6. Krach & Optik | Der laute Papier-Knaller | `pixi run sim-knalltuete` | [`knalltuete_sim.py`](simulations/knalltuete_sim.py) |
 | 21 | 6. Krach & Optik | Tanzende Erdbeben-Ringe (Resonanz) | `pixi run sim-erdbeben-ringe` | [`erdbeben_ringe_sim.py`](simulations/erdbeben_ringe_sim.py) |
 | 22 | 6. Krach & Optik | Das Zwirbel-Kino (Thaumatrop) | `pixi run sim-zwirbel-kino` | [`zwirbel_kino_sim.py`](simulations/zwirbel_kino_sim.py) |
 | 23 | 6. Krach & Optik | Farben aus Schwarz-Weiß! (Benham-Scheibe) | `pixi run sim-farbscheibe` | [`farbscheibe_sim.py`](simulations/farbscheibe_sim.py) |
@@ -61,9 +61,9 @@ Ausführliche Beispiel-Aufrufe mit physikalischen Parametern zu allen 24 Experim
 
 Damit alle Faltmodelle, Münz-Felder und Steckschlitze exakt passen, im Druckdialog unbedingt **„Tatsächliche Größe / 100 % Skalierung“** (nicht *„An Seite anpassen“*) wählen und am gedruckten **5,0-cm-Kontrollbalken** nachmessen:
 
-- **`vorlagen/ausschneideboegen_B1_90g_papier_einseitig.pdf`** (7 Bögen):
+- **`vorlagen/ausschneideboegen_B1_90g_papier_einseitig.pdf`** (Übersichtsblatt + 7 Bögen):
   *DIN A4, Farbe, **einseitig** auf **80–90 g/m² Normalpapier** drucken.*
-- **`vorlagen/ausschneideboegen_B2_250g_karton_einseitig.pdf`** (12 Bögen):
+- **`vorlagen/ausschneideboegen_B2_250g_karton_einseitig.pdf`** (Übersichtsblatt + 12 Bögen):
   *DIN A4, Farbe, **einseitig** auf **250 g/m² Tonkarton / Bastelkarton** drucken.*
 
 ---
