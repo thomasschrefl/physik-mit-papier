@@ -423,7 +423,7 @@ def save_publication_svg(svg_path: Path) -> None:
         extend="both",
     )
     cbar = fig.colorbar(cf, ax=ax2, pad=0.02, fraction=0.048)
-    cbar.set_label("Aufwind w_z [m/s]", fontsize=7.5)
+    cbar.set_label(r"Aufwind $w_z$ [m/s]", fontsize=7.5)
     cbar.ax.tick_params(labelsize=6.8)
 
     # Strömungspfeile im Labor-Luftfeld
@@ -446,7 +446,7 @@ def save_publication_svg(svg_path: Path) -> None:
         color="#92400e",
         lw=4.2,
         solid_capstyle="round",
-        label="52°-Kartonplatte (L_p = 40 cm)",
+        label=r"52°-Kartonplatte ($L_p = 40$ cm)",
     )
 
     # Relativbahn (x - x_p, z - z_p) ab Wellenkontakt t >= 0.25 s bis zum stabilen Fixpunkt
@@ -466,7 +466,7 @@ def save_publication_svg(svg_path: Path) -> None:
         label="Surftasche (6,9 cm vor Kante)",
     )
 
-    ax2.set_title("B. Aufwindwelle w_z(Δx, Δz) & stabile Surftasche", fontweight="bold", color="#0f172a")
+    ax2.set_title(r"B. Aufwindwelle $w_z(\Delta x, \Delta z)$ & stabile Surftasche", fontweight="bold", color="#0f172a")
     ax2.set_xlabel("Abstand Δx zur Karton-Mitte [cm]")
     ax2.set_ylabel("Höhe Δz über Karton-Mitte [cm]")
     ax2.set_xlim(-23.0, 27.0)
@@ -588,9 +588,14 @@ def main() -> None:
     )
     res = simulate_tumblewing(params)
     ml = res.t > min(2.0, 0.5 * res.t[-1])
+    vxm = float(np.mean(res.vx[ml]))
+    vzm = float(np.mean(res.vz[ml]))
+    vsink = max(0.0, -vzm)
+    gam_deg = float(np.degrees(np.arctan2(vsink, max(vxm, 1e-6))))
     print(
         f"m = {res.geom.mass_kg*1e3:.2f} g | I_y = {res.geom.iy_paper*1e6:.4f} kg*mm² (I* = {res.geom.lugt_inertia_num:.2f}) | "
         f"Flugzeit T = {res.t[-1]:.2f} s | Strecke x = {res.x[-1]:.2f} m | Endhöhe z = {res.z[-1]:.2f} m | "
+        f"v_sink = {vsink:.2f} m/s | Gleitwinkel gamma = {gam_deg:.1f}° | "
         f"Spin f = {np.mean(res.omega[ml])/(2*np.pi):.2f} Hz"
     )
     run_interactive(params)

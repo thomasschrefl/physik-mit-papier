@@ -135,7 +135,7 @@ def simulate_strike(
 
         m_net = m_kante - m_luft - m_grav - 0.015 * omega
         if theta <= 0.0 and omega <= 0.0 and m_net <= 0.0:
-            return [0.0, 0.0, 0.0]
+            return [0.0, 0.0, ddp]
         if theta <= 0.0 and omega < 0.0:
             return [0.0, max(0.0, m_net / j_ges), ddp]
         return [omega, m_net / j_ges, ddp]

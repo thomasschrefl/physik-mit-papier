@@ -68,7 +68,7 @@ class PaperSpec:
 
 
 PAPER_PRESETS: dict[str, PaperSpec] = {
-    "copy": PaperSpec("Kopierpapier (80 g/m²)", 80.0, 105.0, 3.2, 0.030),
+    "copy": PaperSpec("Normal-/Kopierpapier (80–90 g/m²)", 80.0, 105.0, 3.2, 0.030),
     "card": PaperSpec("Tonpapier (130 g/m²)", 130.0, 175.0, 3.6, 0.028),
 }
 
@@ -498,7 +498,7 @@ def export_book_svg(out_path: Path) -> None:
     ax2.text(2.9, y_lim * 0.84, f"Mittel\n{_c(f_step2)} Hz → B!", ha="center", fontsize=7.5, fontweight="bold", color="#1d4ed8")
     ax2.text(4.6, y_lim * 0.84, f"Schnell\n{_c(f_step3)} Hz → C!", ha="center", fontsize=7.5, fontweight="bold", color="#047857")
 
-    ax2.set_title("B. Stufen-Rütteltest im Zeitbereich ($A_b = \\pm 3{,}0\\,\\mathrm{mm}$)", fontweight="bold")
+    ax2.set_title("B. Stufen-Rütteltest im Zeitbereich ($A_b = 3{,}0\\,\\mathrm{mm}$)", fontweight="bold")
     ax2.set_xlabel("Zeit $t$ [s]")
     ax2.set_ylabel(r"Relative Dachauslenkung $u_{\mathrm{top}}(t)$ [mm]")
     ax2.set_xlim(0.0, 5.4)
@@ -534,6 +534,11 @@ def run_interactive(freq_hz: float, amp_mm: float, clip_g: float, paper_key: str
         f"f = {freq_hz:.2f} Hz, Hub A_b = ±{amp_mm:.1f} mm) ==="
     )
     for r in rings:
+        if r.k_eff_nm <= 0.0:
+            print(
+                f"  {r.label:24s}: k_eff = {r.k_eff_nm:5.3f} N/m <= 0 -> [statisch eingeknickt unter Dachlast!]"
+            )
+            continue
         rel_amp, abs_amp = steady_state_amplitude_mm(r, np.array([freq_hz]), amp_mm)
         print(
             f"  {r.label:24s}: f_1 = {r.f1_hz:5.2f} Hz (H = {r.height_eq_cm:4.2f} cm, "
@@ -548,7 +553,7 @@ def run_interactive(freq_hz: float, amp_mm: float, clip_g: float, paper_key: str
     u_mm = simulate_time_response(
         rings, t_sim, lambda t: -(omega**2) * a_b_m * np.sin(omega * t)
     )
-    centers_cm = [-11.5, 0.5, 9.5]
+    centers_cm = [-9.5, 2.5, 11.5]
 
     fig, ax = plt.subplots(figsize=(8.6, 4.6))
     ax.set_aspect("equal")

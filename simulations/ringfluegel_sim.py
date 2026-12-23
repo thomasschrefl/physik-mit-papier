@@ -483,9 +483,7 @@ def simulate_flight(p: HoopGliderParams) -> FlightResult:
 def save_publication_svg(svg_path: Path) -> None:
     """Erzeugt die zweigeteilte Simulationsgrafik für den Physik-Anhang."""
     res_std = simulate_flight(HoopGliderParams(trim_mass_g=0.13))
-    res_wave = simulate_flight(
-        HoopGliderParams(trim_mass_g=0.0, straw_mass_g=0.46, launch_speed=5.0, launch_pitch_deg=5.0)
-    )
+    res_wave = simulate_flight(HoopGliderParams(trim_mass_g=0.0))
     res_heavy = simulate_flight(HoopGliderParams(trim_mass_g=0.55))
     res_back = simulate_flight(HoopGliderParams(trim_mass_g=0.13, backward=True, launch_pitch_deg=1.5))
 
@@ -529,7 +527,7 @@ def save_publication_svg(svg_path: Path) -> None:
         color="#2563eb",
         lw=1.9,
         ls="--",
-        label=f"Ohne T1 / leichter Halm ({x_wav} m, Wellen)",
+        label=f"Ohne Trimmband T1 ({x_wav} m, Wellen)",
     )
     ax1.plot(
         res_heavy.x,
@@ -595,8 +593,8 @@ def save_publication_svg(svg_path: Path) -> None:
     ax2.grid(True, color="#e2e8f0", lw=0.8)
 
     ax2b = ax2.twinx()
-    ln2 = ax2b.plot(ratios, lds, color=color_e, lw=1.9, ls="--", label="Stationäre Gleitzahl E = L/D")
-    ax2b.set_ylabel("Gleitzahl E = L / D [-]", color=color_e)
+    ln2 = ax2b.plot(ratios, lds, color=color_e, lw=1.9, ls="--", label=r"Stationäre Gleitzahl $E$")
+    ax2b.set_ylabel(r"Gleitzahl $E$ (Auftrieb / Widerstand) [-]", color=color_e)
     ax2b.tick_params(axis="y", labelcolor=color_e)
 
     lines = ln1 + ln2
@@ -693,10 +691,21 @@ def run_interactive_or_headless(p: HoopGliderParams) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Simulation des Tandem-Ringflügel-Gleiters (Hoop Glider)")
-    parser.add_argument("--trim-mass", type=float, default=0.13, help="Nasen-Trimmbandmasse [g] (Standard: 0.13)")
-    parser.add_argument("--straw-mass", type=float, default=0.52, help="Strohhalmmasse [g] (Standard: 0.52)")
+    parser.add_argument(
+        "--trim-mass",
+        type=float,
+        default=None,
+        help="Nasen-Trimmbandmasse [g] (Standard: T1 passend zu --grammage, 0.13 g bei 130 g/m²)",
+    )
+    parser.add_argument(
+        "--straw-mass",
+        type=float,
+        default=None,
+        help="Strohhalmmasse [g] (Standard: 0.52 g bei 130 g/m², skaliert auf 1.00 g Papierhalm bei 250 g/m²)",
+    )
     parser.add_argument("--grammage", type=float, default=130.0, help="Papier-Flächenmasse [g/m^2] (Standard: 130)")
-    parser.add_argument("--speed", type=float, default=4.50, help="Abwurfgeschwindigkeit V_0 [m/s] (Standard: 4.5)")
+    parser.add_argument("--rear-perim", type=float, default=0.280, help="Umfang Heckring [m] (Standard: 0.28; Test V2: 0.14)")
+    parser.add_argument("--speed", type=float, default=None, help="Abwurfgeschwindigkeit V_0 [m/s] (Standard: 4.5 bei 130 g/m²)")
     parser.add_argument("--height", type=float, default=1.50, help="Abwurfhöhe h_0 [m] (Standard: 1.50)")
     parser.add_argument("--ellipse", type=float, default=1.00, help="Ellipsen-Achsenverhältnis a/b (Standard: 1.0)")
     parser.add_argument("--backward", action="store_true", help="Rückwärts-Wurf (großer Ring nach vorn!)")
@@ -709,10 +718,8 @@ def main() -> None:
         save_publication_svg(svg_out)
         print_summary(simulate_flight(HoopGliderParams(trim_mass_g=0.13)), "1. STANDARD + TRIMMBAND T1")
         print_summary(
-            simulate_flight(
-                HoopGliderParams(trim_mass_g=0.0, straw_mass_g=0.46, launch_speed=5.0, launch_pitch_deg=5.0)
-            ),
-            "2. LEICHTER HALM OHNE T1 (PHUGOIDE / WELLENFLUG)",
+            simulate_flight(HoopGliderParams(trim_mass_g=0.0)),
+            "2. OHNE TRIMMBAND T1 (PHUGOIDE / WELLENFLUG)",
         )
         print_summary(simulate_flight(HoopGliderParams(trim_mass_g=0.55)), "3. BÜROKLAMMER VORN (+0,55 g)")
         print_summary(
@@ -729,11 +736,17 @@ def main() -> None:
         )
         return
 
+    scale_g = args.grammage / 130.0
+    trim_mass = args.trim_mass if args.trim_mass is not None else 0.13 * scale_g
+    straw_mass = args.straw_mass if args.straw_mass is not None else 0.52 * scale_g
+    speed = args.speed if args.speed is not None else 4.50 * np.sqrt(scale_g)
+
     params = HoopGliderParams(
-        trim_mass_g=args.trim_mass,
-        straw_mass_g=args.straw_mass,
+        trim_mass_g=trim_mass,
+        straw_mass_g=straw_mass,
         grammage=args.grammage,
-        launch_speed=args.speed,
+        perim_rear=args.rear_perim,
+        launch_speed=speed,
         launch_height=args.height,
         ellipse_ab=args.ellipse,
         backward=args.backward,

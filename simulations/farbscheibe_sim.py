@@ -21,8 +21,8 @@ eines aus weißem Papier, Pappe und einem Zahnstocher gebauten Benham-Kreisels (
      - 4-stufige Tiefpasskaskaden mit physiologischer L/M/S-Latenzstaffelung
        tau_C = (5,5; 8,0; 11,0) ms, tau_S = (4,0; 11,0; 21,0) ms und divisiver
        Horizontalzellen-Hemmung r_c(t) = C_c(t) / (sigma_0 / E + S_c(t)).
-     - Liefert ohne künstliche Zusatzfilter das Bandpass-Maximum bei f_opt ≈ 6,8 Hz, das
-       Talbot-Plateau-Grau oberhalb ~18 Hz, die Farbumkehr bei Drehrichtungswechsel sowie das
+     - Liefert ohne künstliche Zusatzfilter das Bandpass-Maximum bei f_opt ≈ 6,7 Hz, das
+       Talbot-Plateau-Grau oberhalb >16 Hz, die Farbumkehr bei Drehrichtungswechsel sowie das
        Verblassen im Dämmerlicht (E << 1) und bei breiten Vollblöcken (eta -> 1).
 
 Aufruf:
@@ -70,7 +70,7 @@ RHO_AIR = 1.20             # Luftdichte [kg/m^3]
 NU_AIR = 1.52e-5           # Kinematische Viskosität der Luft [m^2/s]
 KARMAN_COEFF = 0.6159      # Exakter Cochran/von-Kármán-Momentenbeiwert je Scheibenseite [-]
 
-# Optische Reflexionsgrade & retinale Zeitkonstanten (Grunfeld & Spitzer 1995 / Naka-Rushton)
+# Optische Reflexionsgrade & retinale Zeitkonstanten (Grünfeld & Spitzer, Vision Res. 35, 275, 1995 / Naka-Rushton)
 R_BG = 0.92                # Reflexionsgrad reinweißes Kopierpapier [-]
 R_INK = 0.06               # Reflexionsgrad schwarze Druckfarbe [-]
 N_RETINA = 4               # Stufenzahl der retinalen Tiefpasskaskaden [-]
@@ -306,8 +306,8 @@ def make_figure(p: BenhamTopParams, save_svg_path: Path | None = None) -> plt.Fi
     ax1.axhspan(5.0, 11.0, color="#dcfce7", alpha=0.72, label=f"Benham-Farbfenster (5–11 Hz: Δt = {_c(max(0.0, t_exit - t_enter))} s)")
 
     ax1.plot(t_s, f_t, color="#7c3aed", lw=2.3, label="Drehzahl f(t) (Ø 7,2 cm)")
-    ax1.axhline(f_sleep_10, color="#059669", ls="--", lw=1.45, label=f"Kippgrenze h = 1,0 cm: {_c(f_sleep_10)} Hz (stabil!)")
-    ax1.axhline(f_sleep_30, color="#dc2626", ls=":", lw=1.55, label=f"Kippgrenze h = 3,0 cm: {_c(f_sleep_30)} Hz (kippt früh!)")
+    ax1.axhline(f_sleep_10, color="#059669", ls="--", lw=1.45, label=rf"Kippgrenze $h_{{\mathrm{{cm}}}} = 1{{,}}0\,$cm: {_c(f_sleep_10)} Hz (stabil!)")
+    ax1.axhline(f_sleep_30, color="#dc2626", ls=":", lw=1.55, label=rf"Kippgrenze $h_{{\mathrm{{cm}}}} = 3{{,}}0\,$cm: {_c(f_sleep_30)} Hz (kippt früh!)")
     if save_svg_path is None and abs(p_use.height_cm_m - 0.010) > 1e-4 and abs(p_use.height_cm_m - 0.030) > 1e-4:
         f_sl_usr = p_use.f_sleep_hz()
         ax1.axhline(f_sl_usr, color="#0284c7", ls="-.", lw=1.5, label=f"Gewählt h = {_c(p_use.height_cm_m*100)} cm: {_c(f_sl_usr)} Hz")

@@ -138,12 +138,17 @@ def build_crossed_cut_curves(
             "linked": False,
         }
 
-    # Gemischt (ein Band gerade, ein Band ungerade): ebenfalls 1 geschlossenes langes Band
-    mixed = np.vstack([
-        q_pp, c1 + hw * w1,
-        q_mm if (n1 % 2 != 0) else q_mp,
-        (c2 + hw * w2)[::-1] if (n1 % 2 != 0) else (c2 - hw * w2),
-    ])
+    # Gemischt (ein Band gerade, ein Band ungerade): ebenfalls 1 geschlossenes langes Band über alle 4 Ecken!
+    if n1 % 2 != 0:
+        mixed = np.vstack([
+            q_pp, c1 + hw * w1, q_mm, (c2 - hw * w2)[::-1],
+            q_mp, (c1 - hw * w1)[::-1], q_pm, (c2 + hw * w2)[::-1],
+        ])
+    else:
+        mixed = np.vstack([
+            q_pp, c1 + hw * w1, q_mp, c2 - hw * w2,
+            q_pm, c1 - hw * w1, q_mm, (c2 + hw * w2)[::-1],
+        ])
     return {
         "n_components": 1,
         "curves": [mixed],

@@ -2,7 +2,7 @@
 """
 papierpferd_sim.py — Simulation zu Experiment Nr. 8: Das selbstlaufende Papierpferd
 Modelliert den gekoppelten Schaukel-Schwung-Grenzzyklus (Passive Dynamic Ramp Walker)
-nach McGeer (1990) und Coleman, Chatterjee & Ruina (1997).
+nach McGeer (1990) und Coleman & Ruina (1998).
 
 Aufruf:
   pixi run sim-papierpferd                          # Interaktive Live-Animation
@@ -43,16 +43,17 @@ def simulate_walker(
     L = 0.050 * scale          # Beinlänge 50 mm * scale
     Rf = 0.078 * scale         # Effektiver Krümmungsradius der Schaukelfüße [m]
     h = 0.042 * scale          # Schwerpunkthöhe [m] (h < Rf => statisch kippstabil!)
-    b0 = 0.0022 * scale        # Effektiver Kufen-Offset an der Innenkante [m]
+    b0 = 0.00055 * scale       # Effektiver Kufen-Offset an der Innenkante [m]
     m = 0.00169 * (scale**2)   # Masse des 150 x 45 mm Bogens bei 250 g/m² Karton (Anhang B2: ~1,7 g)
     I_roll = m * ((0.018 * scale) ** 2 + h**2)
 
     gamma = np.deg2rad(slope_deg)
     omega_p = np.sqrt(1.5 * g / L)  # Eigenfrequenz Papierstreifen-Pendel (~ 1/sqrt(scale))
     zeta_p = 0.18
-    c_roll = 0.28 * 2.0 * np.sqrt(I_roll * m * g * (Rf - h))
-    restitution = 0.76
-    pump_gain = 10.5
+    c_roll = 0.095 * 2.0 * np.sqrt(I_roll * m * g * (Rf - h))
+    restitution = 0.78
+    eta_pump = 0.34            # Anteil (< 1) von Delta E_pot = m*g*ds*sin(gamma), der in die Schaukelmode koppelt
+    v_thresh_sq = 0.010 * (g / L)  # Reib-/Falzschwelle am Fußwechsel (stoppt auf zu flacher Rampe)
 
     state = np.array([np.deg2rad(phi0_deg), 0.0, -0.3 * gamma, 0.0, 0.8 * gamma, 0.0])
     t_curr = 0.0
@@ -64,18 +65,18 @@ def simulate_walker(
     def ode(_t: float, y: np.ndarray) -> np.ndarray:
         phi, dphi, psi_l, dpsi_l, psi_r, dpsi_r = y
         ddphi = (
-            -m * g * (Rf - h) * phi
-            - m * g * b0 * np.tanh(phi / 0.025)
+            -m * g * (Rf - h) * np.sin(phi)
+            - m * g * b0 * np.tanh(phi / 0.020)
             - c_roll * dphi
         ) / I_roll
 
-        # Skaleninvariante Rückstell-/Dämpfungsrate des haftenden Standbeins (~ omega_p)
+        # Skaleninvariante Rückstell-/Dämpfungsrate des haftenden Standbeins (~ omega_p); Schwungbein pendelt um Lot (+gamma)
         if phi >= 0.0:
             ddpsi_l = -1.05 * omega_p * dpsi_l - 0.27 * (omega_p**2) * (psi_l + 0.35 * gamma)
-            ddpsi_r = -(omega_p**2) * (psi_r - 1.35 * gamma) - 2.0 * zeta_p * omega_p * dpsi_r
+            ddpsi_r = -(omega_p**2) * (psi_r - gamma) - 2.0 * zeta_p * omega_p * dpsi_r
         else:
             ddpsi_r = -1.05 * omega_p * dpsi_r - 0.27 * (omega_p**2) * (psi_r + 0.35 * gamma)
-            ddpsi_l = -(omega_p**2) * (psi_l - 1.35 * gamma) - 2.0 * zeta_p * omega_p * dpsi_l
+            ddpsi_l = -(omega_p**2) * (psi_l - gamma) - 2.0 * zeta_p * omega_p * dpsi_l
 
         return np.array([dphi, ddphi, dpsi_l, ddpsi_l, dpsi_r, ddpsi_r])
 
@@ -121,8 +122,9 @@ def simulate_walker(
             if ds > 1e-5:
                 step_times.append(t_curr)
             s_curr += ds
-            v_sq = (restitution * dphi_pre) ** 2 + pump_gain * (g / L) * (ds / L) * np.sin(gamma)
-            if v_sq < 1e-5:
+            de_pot = m * g * ds * np.sin(gamma)
+            v_sq = (restitution * dphi_pre) ** 2 + (2.0 * eta_pump * de_pot / I_roll) - v_thresh_sq
+            if v_sq <= 1e-5:
                 break
             sgn = -1.0 if dphi_pre < 0.0 else 1.0
             state[1] = sgn * np.sqrt(v_sq)

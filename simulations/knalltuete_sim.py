@@ -5,7 +5,7 @@ knalltuete_sim.py — Simulation zu Experiment Nr. 20: Der laute Papier-Knaller
 Modelliert die exakte DIN-sqrt(2)-Origami-Geometrie der Doppelkammer-Knalltüte,
 die nichtlineare Euler-Lagrange-Entfaltungsdynamik mit bistabiler Lechenault-Falzbarriere
 und unausdehnbarem Föppl–von-Kármán-Membran-Endanschlag sowie die gekoppelte
-aeroakustische Monopol-/Viertelwellen-Hohlraumabstrahlung p'(r, t).
+aeroakustische Monopol-/Halbwellen-Hohlraumabstrahlung p'(r, t).
 
 Aufruf:
   pixi run sim-knalltuete
@@ -139,9 +139,9 @@ def compute_geometry(params: PopperParams) -> PopperGeometry:
     eta_t = 0.022
     k_mem = eta_t * e_mod * d_p * r_p**2
 
-    # Viertelwellen-Eigenfrequenz der konischen Lufttasche inkl. Mündungskorrektur 0.61 * r_m
+    # Halbwellen-Eigenfrequenz des an der Spitze geschlossenen Kegels inkl. Mündungskorrektur 0.61 * r_m
     l_eff = h + 0.61 * r_m
-    f_cav = C_SOUND / (4.0 * l_eff)
+    f_cav = C_SOUND / (2.0 * l_eff)
 
     return PopperGeometry(
         width_w0=w0,
@@ -458,8 +458,8 @@ def save_book_figure(svg_path: Path) -> None:
         arrowprops=dict(arrowstyle="->", color="#7c3aed", lw=1.0),
     )
 
-    ax2.set_title("B. Schalldruckpuls p'(t − t_stop) in r = 1,0 m Abstand", fontweight="bold", color="#0f172a")
-    ax2.set_xlabel("Zeit relativ zum Membran-Anschlag t − t_stop [ms]")
+    ax2.set_title("B. Schalldruckpuls p'(t_ret − t_stop) in r = 1,0 m Abstand", fontweight="bold", color="#0f172a")
+    ax2.set_xlabel("Retardierte Zeit nach Anschlag (t − r/c₀) − t_stop [ms]")
     ax2.set_ylabel("Schalldruck p'(1 m) [Pa]")
     ax2.set_xlim(-1.6, 5.8)
     y_lim = max(res_a3.p_peak_pa, res_a4.p_peak_pa) * 1.24
@@ -489,7 +489,7 @@ def print_summary(res: PopperResult, label: str = "") -> None:
         f"t_imp={res.t_impact_ms:.2f} ms, tau_stop={res.tau_stop_ms:.2f} ms, "
         f"v_tip={res.v_tip_max:.1f} m/s (Ma={res.mach_tip:.3f})\n"
         f"  Akustik:     dV/dt_max={res.vdot_m3s.max()*1e3:.2f} L/s, "
-        f"p'_peak({res.params.distance_r:.1f} m)={res.p_peak_pa:.2f} Pa -> L_p,peak={res.lp_peak_db:.1f} dB"
+        f"p'_peak({res.params.distance_r:.2f} m)={res.p_peak_pa:.2f} Pa -> L_p,peak={res.lp_peak_db:.1f} dB"
     )
 
 

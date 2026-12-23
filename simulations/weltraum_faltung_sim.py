@@ -138,10 +138,10 @@ def miura_kinematics_and_mechanics(
     tan_eta = sin_eta / np.maximum(cos_eta, 1e-12)
     nu_xy = -(tan_eta ** 2)
 
-    # Exakte Falzwinkel ψ_Z(φ) und ψ_H(φ) in [0, π] (Wei et al., Phys. Rev. Lett. 110, 215501)
+    # Exakte Faltwinkel ψ_Z(φ) und ψ_H(φ) in [0, π] (Schenk & Guest, PNAS 110, 3276; Wei et al., PRL 110, 215501)
     psi_z = 2.0 * np.arcsin(np.clip(sin_phi / sin_alpha, 0.0, 1.0))
     rad_diff = np.sqrt(np.maximum(1e-16, sin_alpha ** 2 - sin_phi ** 2))
-    psi_h = 2.0 * np.arctan2(cos_alpha * np.tan(phi), rad_diff)
+    psi_h = 2.0 * np.arctan2(cos_alpha * sin_phi, rad_diff)
 
     # Frustriertes elastisches Falzpotenzial U_Falz(φ)
     psi0 = np.deg2rad(psi0_deg)
@@ -166,15 +166,13 @@ def miura_kinematics_and_mechanics(
     i_miura_eq = nx * (h * (b ** 3) * (np.sin(phi_eq) ** 2)) / 12.0
     steiner_ratio_eq = i_miura_eq / i_flat
 
-    # Durchbiegung eines glatten Blatts (L_Spann = 100 mm) unter Eigengewicht + 1 Stück 1-Cent-Münze
+    # Durchbiegung eines glatten Blatts (L_Spann = 80 mm) unter Eigengewicht + 1 Stück 1-Cent-Münze
     l_span = SPAN_BRIDGE_MM * 1e-3
     f_1coin = (MASS_1CENT_G * 1e-3) * G_ACC
     f_self_span = mass_kg * (l_span / h0) * G_ACC
     w_flat_1coin_m = (5.0 * f_self_span * (l_span ** 3)) / (384.0 * E_PAPER_PA * i_flat) + (
         f_1coin * (l_span ** 3)
     ) / (48.0 * E_PAPER_PA * i_flat)
-    w_miura_beam_26coins_mm = ((26.0 * f_1coin) * (l_span ** 3)) / (48.0 * E_PAPER_PA * i_miura_eq) * 1e3
-
     # Spreiz-Kollapsgrenze der 1-DOF-Miura-Brücke unter vertikaler Dachlast F_Brücke(φ) für φ in (5°, φ_eq)
     mask_bridge = (phi >= np.deg2rad(5.0)) & (phi <= phi_eq) & (ly >= l_span)
     denom_bridge = b * cos_phi - ETA_FRIC_LEVER * mu_book * np.abs(dlx_dphi)
@@ -190,6 +188,7 @@ def miura_kinematics_and_mechanics(
 
     m_bridge_crit_g = max(0.0, (f_bridge_crit_n / G_ACC - mass_kg) * 1e3)
     n_coins_bridge = int(np.floor(m_bridge_crit_g / MASS_1CENT_G))
+    w_miura_beam_crit_mm = ((max(1, n_coins_bridge) * f_1coin) * (l_span ** 3)) / (48.0 * E_PAPER_PA * i_miura_eq) * 1e3
 
     # Gummiband-Vergleich aus dem Forscher-Labor: L_X von 60 mm auf 110 mm aufziehen
     # (Da L_X streng monoton mit φ fällt, kehren wir für np.interp um)
@@ -241,7 +240,7 @@ def miura_kinematics_and_mechanics(
         "i_miura_eq_m4": i_miura_eq,
         "steiner_ratio_eq": steiner_ratio_eq,
         "w_flat_1coin_mm": w_flat_1coin_m * 1e3,
-        "w_miura_beam_26coins_mm": w_miura_beam_26coins_mm,
+        "w_miura_beam_crit_mm": w_miura_beam_crit_mm,
         "phi_bridge_crit_deg": phi_bridge_crit_deg,
         "f_bridge_crit_mN": f_bridge_crit_n * 1e3,
         "m_bridge_crit_g": m_bridge_crit_g,
@@ -349,6 +348,7 @@ def save_book_svg(out_path: Path) -> None:
     ax1.legend(loc="lower right", fontsize=5.0, frameon=True, facecolor="#ffffff", edgecolor="#e2e8f0")
 
     # 2. Rechts: Frustriertes Falzpotenzial U_Falz(φ) & Diederwinkel-Aufspaltung / Brücken-Stabilität
+    m_b1 = miura_kinematics_and_mechanics(grammage_gm2=90.0)
     m_ton = miura_kinematics_and_mechanics(grammage_gm2=GRAMMAGE_TON)
 
     ax2.set_facecolor("#ffffff")
@@ -360,12 +360,19 @@ def save_book_svg(out_path: Path) -> None:
         label=f"Kopierpapier 80 g/m² (trägt {m_14['n_coins_bridge']}× 1-Cent)",
     )
     ax2.plot(
+        m_b1["phi_deg"],
+        m_b1["u_tot_mJ"],
+        color="#7c3aed",
+        lw=1.7,
+        label=f"Anhang B1 90 g/m² (trägt {m_b1['n_coins_bridge']}× 1-Cent)",
+    )
+    ax2.plot(
         m_14["phi_deg"],
         m_14["u_z_mJ"],
         "--",
         color="#059669",
         lw=1.35,
-        label="Zickzack-Falze U_Z(φ)",
+        label="Zickzack-Falze U_Z(φ) (80 g/m²)",
     )
     ax2.plot(
         m_14["phi_deg"],
@@ -373,7 +380,7 @@ def save_book_svg(out_path: Path) -> None:
         "-.",
         color="#d97706",
         lw=1.35,
-        label="Quer-Falze U_H(φ)",
+        label="Quer-Falze U_H(φ) (80 g/m²)",
     )
     ax2.plot(
         m_ton["phi_deg"],
@@ -418,6 +425,7 @@ def print_summary(beta_deg: float, grammage_gm2: float, psi0_deg: float, mu_book
         beta_deg=beta_deg, grammage_gm2=grammage_gm2, psi0_deg=psi0_deg, mu_book=mu_book
     )
     m_copy = miura_kinematics_and_mechanics(grammage_gm2=80.0)
+    m_b1 = miura_kinematics_and_mechanics(grammage_gm2=90.0)
     m_ton = miura_kinematics_and_mechanics(grammage_gm2=130.0)
 
     print("=== 1. 1-DOF-KINEMATIK & AUXETIK DER MIURA-ORI-WELTRAUMFALTUNG ===")
@@ -461,7 +469,8 @@ def print_summary(beta_deg: float, grammage_gm2: float, psi0_deg: float, mu_book
     )
     print(
         f"Steiner-Verstärkung (φ_eq): I_Miura / I_flach = {m['steiner_ratio_eq']:.0f}× "
-        f"(1 Münze flach: w = {m['w_flat_1coin_mm']:.1f} mm [rutscht durch!]; 26 Münzen Miura-Balkenbiegung: {m['w_miura_beam_26coins_mm']:.4f} mm)"
+        f"(1 Münze flach: w = {m['w_flat_1coin_mm']:.1f} mm [rutscht durch!]; "
+        f"{m['n_coins_bridge']} Münzen Miura-Balkenbiegung: {m['w_miura_beam_crit_mm']:.4f} mm)"
     )
     print(
         f"Spreiz-Grenzlast der Faltwerkbrücke (μ = {mu_book:.2f}, Krit. Winkel φ_krit = {m['phi_bridge_crit_deg']:.1f}°): "
@@ -470,6 +479,7 @@ def print_summary(beta_deg: float, grammage_gm2: float, psi0_deg: float, mu_book
     )
     print(
         f"Vergleich Brückentest: 80 g/m² -> {m_copy['n_coins_bridge']}× 1-Cent ({m_copy['f_bridge_crit_mN']:.0f} mN) | "
+        f"90 g/m² (B1) -> {m_b1['n_coins_bridge']}× 1-Cent ({m_b1['f_bridge_crit_mN']:.0f} mN) | "
         f"130 g/m² -> {m_ton['n_coins_bridge']}× 1-Cent ({m_ton['f_bridge_crit_mN']:.0f} mN)"
     )
 

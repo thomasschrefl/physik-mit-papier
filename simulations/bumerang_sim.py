@@ -15,7 +15,7 @@ dreiblättrigen (C3-symmetrischen) Tonkarton-Bumerangs mittels Blattelement-Aero
 Aufruf:
   pixi run sim-bumerang
   pixi run python simulations/bumerang_sim.py --hand left --tilt 18
-  pixi run python simulations/bumerang_sim.py --tip-mass 0.18 --speed 6.6
+  pixi run python simulations/bumerang_sim.py --tip-mass 0.18
   pixi run python simulations/bumerang_sim.py --save-svg
 """
 
@@ -163,10 +163,11 @@ def simulate_boomerang(p: BoomerangParams, t_max: float = 3.5) -> BoomerangFligh
 
     v_init = np.array([p.launch_speed * np.cos(gam), 0.0, p.launch_speed * np.sin(gam)])
 
-    # Zyklusgemitteltes Blattelement-Quadraturgitter (r, psi) über 3 symmetrische 120°-Flügel
+    # Zyklusgemitteltes Blattelement-Quadraturgitter (r, psi) über 3 symmetrische 120°-Flügel (Mittelpunktsregel)
     nr, npsi = 16, 24
-    r_grid = np.linspace(0.15 * p.radius_r, p.radius_r, nr)
-    dr = float(r_grid[1] - r_grid[0])
+    r_edges = np.linspace(0.15 * p.radius_r, p.radius_r, nr + 1)
+    r_grid = 0.5 * (r_edges[:-1] + r_edges[1:])
+    dr = float(r_edges[1] - r_edges[0])
     psi_grid = np.linspace(0.0, 2.0 * np.pi, npsi, endpoint=False)
     rg, pg = np.meshgrid(r_grid, psi_grid, indexing="ij")
 
@@ -288,7 +289,7 @@ def save_publication_svg(svg_path: Path) -> None:
     res_r = simulate_boomerang(BoomerangParams(mode="right"))
     res_l = simulate_boomerang(BoomerangParams(mode="left"))
     res_boost = simulate_boomerang(
-        BoomerangParams(mode="right", tip_mass_g=0.18, launch_speed=6.6, spin_hz=12.5)
+        BoomerangParams(mode="right", tip_mass_g=0.18)
     )
     res_flat = simulate_boomerang(BoomerangParams(mode="flat"))
     res_fris = simulate_boomerang(BoomerangParams(mode="frisbee"))
@@ -399,7 +400,7 @@ def save_publication_svg(svg_path: Path) -> None:
         color="#dc2626",
         lw=1.9,
         ls="-.",
-        label=f"Höhe z(t): Frisbee-Wurf (z_max={z_fris_str} m!)",
+        label=rf"Höhe $z(t)$: Frisbee-Wurf ($z_{{\max}}={z_fris_str}$ m!)",
     )
     ax2.scatter(
         [res_r.t[res_r.return_idx]],
@@ -455,7 +456,7 @@ def print_variant_table() -> None:
     variants = [
         ("1. Rechtshänder Standard (1 Uhr)", BoomerangParams(mode="right")),
         ("2. Linkshänder Spiegelwurf (11 Uhr)", BoomerangParams(mode="left")),
-        ("3. Spitzen-Booster (+3x0,18 g)", BoomerangParams(mode="right", tip_mass_g=0.18, launch_speed=6.6, spin_hz=12.5)),
+        ("3. Spitzen-Booster (+3x0,18 g)", BoomerangParams(mode="right", tip_mass_g=0.18)),
         ("4. Frisbee-Fehlwurf (theta0=90°)", BoomerangParams(mode="frisbee")),
         ("5. Ungewölbte Scheibe (CL0=0)", BoomerangParams(mode="flat")),
     ]

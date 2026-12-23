@@ -390,14 +390,14 @@ def save_publication_svg(svg_path: Path) -> None:
         r_wide.speed * 100.0,
         color="#0284c7",
         lw=2.2,
-        label=f"Boot 2: Breit w = 8 mm (U_max = {fmt1(r_wide.peak_speed_cms)} cm/s)",
+        label=rf"Boot 2: Breit $w_n = 8\,$mm ($U_{{\max}} = {fmt1(r_wide.peak_speed_cms)}$ cm/s)",
     )
     ax1.plot(
         r_std.t,
         r_std.speed * 100.0,
         color="#059669",
         lw=2.2,
-        label=f"Boot 1: Standard w = 4 mm (U_max = {fmt1(r_std.peak_speed_cms)} cm/s)",
+        label=rf"Boot 1: Standard $w_n = 4\,$mm ($U_{{\max}} = {fmt1(r_std.peak_speed_cms)}$ cm/s)",
     )
     ax1.plot(
         r_nar.t,
@@ -405,7 +405,7 @@ def save_publication_svg(svg_path: Path) -> None:
         color="#d97706",
         lw=2.0,
         ls="-.",
-        label=f"Boot 3: Schmal w = 2 mm (U_max = {fmt1(r_nar.peak_speed_cms)} cm/s)",
+        label=rf"Boot 3: Schmal $w_n = 2\,$mm ($U_{{\max}} = {fmt1(r_nar.peak_speed_cms)}$ cm/s)",
     )
     ax1.plot(
         r_dead.t,
@@ -493,7 +493,7 @@ def save_publication_svg(svg_path: Path) -> None:
     ax_in.text(
         0.5,
         0.95,
-        f"Boot 4 (CW, {fmt1(n_turns)} Umdr.)",
+        f"Boot 4 (im Uhrz., {fmt1(n_turns)} Umdr.)",
         transform=ax_in.transAxes,
         ha="center",
         va="top",

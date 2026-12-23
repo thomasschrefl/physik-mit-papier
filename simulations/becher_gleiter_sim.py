@@ -360,8 +360,8 @@ def save_publication_svg(svg_path: Path) -> None:
     ld_bare = cl_bare / cd_bare
     ld_end = cl_end / cd_end
 
-    ln1 = ax2.plot(alphas, cl_end, color="#059669", lw=2.1, label="C_L mit Turbo-Deckeln (Λ_eff = 4,09)")
-    ln2 = ax2.plot(alphas, cl_bare, color="#10b981", lw=1.8, ls="--", label="C_L ohne Deckel (Λ = 2,62)")
+    ln1 = ax2.plot(alphas, cl_end, color="#059669", lw=2.1, label=r"$C_L$ mit Turbo-Deckeln ($\Lambda_{\mathrm{eff}} = 4{,}09$)")
+    ln2 = ax2.plot(alphas, cl_bare, color="#10b981", lw=1.8, ls="--", label=r"$C_L$ ohne Deckel ($\Lambda = 2{,}62$)")
     ax2.axvline(res_std.geom.alpha0_coupled, color="#64748b", lw=1.1, ls=":")
     ax2.text(
         res_std.geom.alpha0_coupled + 0.05,
@@ -381,9 +381,9 @@ def save_publication_svg(svg_path: Path) -> None:
     ax2.grid(True, color="#e2e8f0", lw=0.8)
 
     ax2b = ax2.twinx()
-    ln3 = ax2b.plot(alphas, ld_end, color="#2563eb", lw=2.0, label="Gleitzahl L/D (mit Deckeln)")
-    ln4 = ax2b.plot(alphas, ld_bare, color="#ea580c", lw=1.7, ls="-.", label="Gleitzahl L/D (Standard)")
-    ax2b.set_ylabel("Gleitzahl E = C_L / C_D [-]", color="#2563eb")
+    ln3 = ax2b.plot(alphas, ld_end, color="#2563eb", lw=2.0, label=r"Gleitzahl $E$ (mit Deckeln)")
+    ln4 = ax2b.plot(alphas, ld_bare, color="#ea580c", lw=1.7, ls="-.", label=r"Gleitzahl $E$ (Standard)")
+    ax2b.set_ylabel(r"Gleitzahl $E = C_L / C_D$ [-]", color="#2563eb")
     ax2b.tick_params(axis="y", labelcolor="#2563eb")
     ax2b.set_ylim(0.0, 3.05)
 

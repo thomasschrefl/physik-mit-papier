@@ -300,9 +300,11 @@ def save_student_svg(out_path: Path) -> None:
     peaks_r = []
     for r_mm in radii_mm:
         pr = ThaumatropeParams(radius_m=r_mm * 1e-3, areal_mass_kgm2=0.340, mode="pump")
-        sim_r = simulate_thaumatrope(pr, t_end=3.2, n_pts=1400)
-        mask_ss = sim_r["t"] >= 0.8
-        peaks_r.append(float(np.max(sim_r["freq_hz"][mask_ss])))
+        sim_r = simulate_thaumatrope(pr, t_end=7.5, n_pts=3200)
+        om_r = sim_r["omega"]
+        rev_idx = np.where((om_r[:-1] < 0.0) & (om_r[1:] >= 0.0))[0]
+        start_ss = int(rev_idx[0]) if len(rev_idx) > 0 else int(0.4 * len(om_r))
+        peaks_r.append(float(np.max(sim_r["freq_hz"][start_ss:])))
     ax2_sub.plot(2.0 * radii_mm / 10.0, peaks_r, color="#2563eb", linewidth=1.7)
     ax2_sub.axhline(f_fus, color="#059669", linestyle="--", linewidth=1.0)
     ax2_sub.axvline(7.0, color="#7c3aed", linestyle=":", linewidth=1.1)
@@ -356,11 +358,17 @@ def main() -> None:
         mode=args.mode,
     )
 
-    res = simulate_thaumatrope(params, t_end=3.2, n_pts=1800)
+    t_sim_end = max(3.2, 7.5 * ((args.radius / 35.0) ** 1.5))
+    res = simulate_thaumatrope(params, t_end=t_sim_end, n_pts=max(1800, int(600 * t_sim_end)))
     f_fus = critical_fusion_frequency_hz()
     f_peak = float(np.max(res["freq_hz"]))
-    mask_steady = res["t"] >= 0.8
-    f_steady_peak = float(np.max(res["freq_hz"][mask_steady]))
+    om_arr = res["omega"]
+    rev_idx = np.where((om_arr[:-1] < 0.0) & (om_arr[1:] >= 0.0))[0]
+    if len(rev_idx) > 0:
+        f_steady_peak = float(np.max(res["freq_hz"][int(rev_idx[0]):]))
+    else:
+        mask_steady = res["t"] >= 0.5 * t_sim_end
+        f_steady_peak = float(np.max(res["freq_hz"][mask_steady]))
     fusion_duty = 100.0 * float(np.mean(res["freq_hz"] >= f_fus))
     min_turns = float(np.min(res["turns"]))
     short0_mm = float(res["short_mm"][0])

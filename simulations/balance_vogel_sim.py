@@ -209,8 +209,13 @@ def compute_bird_properties(
 
     r_perp = float(np.hypot(r_s[0], z_depth))
     if stable:
+        i_roll_eq = float(
+            inertia_o[0, 0] * (np.cos(theta_eq_rad) ** 2)
+            + inertia_o[2, 2] * (np.sin(theta_eq_rad) ** 2)
+            + 2.0 * inertia_o[0, 2] * np.sin(theta_eq_rad) * np.cos(theta_eq_rad)
+        )
         t_pitch = float(2.0 * np.pi * np.sqrt(inertia_o[1, 1] / (m_tot * G_ACC * r_perp)))
-        t_roll = float(2.0 * np.pi * np.sqrt(inertia_o[0, 0] / (m_tot * G_ACC * z_depth * np.cos(theta_eq_rad))))
+        t_roll = float(2.0 * np.pi * np.sqrt(max(i_roll_eq, 1e-12) / (m_tot * G_ACC * r_perp)))
     else:
         t_pitch = float("inf")
         t_roll = float("inf")
@@ -442,11 +447,11 @@ def print_summary(alpha_deg: float, m_coin_g: float, x_coin_mm: float) -> None:
     else:
         print("Stabil: NEIN (z_S >= 0 -> indifferentes oder labiles Gleichgewicht, Vogel kippt ab!)")
 
-    print("\n=== 3. FORSCHER-LABOR: NASEN-STEUERUNG (Münzverschiebung bei alpha = 30,0°) ===")
+    print(f"\n=== 3. FORSCHER-LABOR: NASEN-STEUERUNG (Münzverschiebung bei alpha = {alpha_deg:.1f}°) ===")
     for dx in (-5.0, 0.0, +5.0):
-        p_shift = compute_bird_properties(alpha_deg=30.0, m_coin_g=M_COIN_DEF_G, x_coin_mm=X_COIN_DEF_MM + dx)
+        p_shift = compute_bird_properties(alpha_deg=alpha_deg, m_coin_g=m_coin_g, x_coin_mm=x_coin_mm + dx)
         print(
-            f"  x_M = {X_COIN_DEF_MM + dx:+.1f} mm (Delta = {dx:+.1f} mm): "
+            f"  x_M = {x_coin_mm + dx:+.1f} mm (Delta = {dx:+.1f} mm): "
             f"x_S = {p_shift['r_s_mm'][0]:+.2f} mm -> theta_eq = {p_shift['theta_eq_deg']:+.1f}°"
         )
 

@@ -23,6 +23,7 @@ if "--save-svg" in os.sys.argv or (
 
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
+from scipy.special import erf
 
 
 def compute_pull_force(
@@ -79,19 +80,21 @@ def save_book_svg(out_path: Path, mu: float, eps_mm: float, bridge_mm: float) ->
     f_single = np.array([compute_pull_force(int(m), mu, eps_mm, bridge_mm, packet_size=1)[0] for m in m_vals])
     f_pack10 = np.array([compute_pull_force(int(m), mu, eps_mm, bridge_mm, packet_size=10)[0] for m in m_vals])
 
-    # Analytische Gauß-Näherung ~ exp(alpha) mit Hercules-Zahl alpha = mu * eps * M^2 / (2 * s)
+    # Exakte analytische Kontinuumslösung nach Alarcón et al. (PRL 116, 015502)
     alpha = mu * eps_mm * (m_vals**2) / (2.0 * bridge_mm)
-    f_analytic = f_single[3] * np.exp(alpha - alpha[3])
+    f_analytic = (
+        2.0 * mu * m_vals * 0.10 * np.sqrt(np.pi / np.maximum(4.0 * alpha, 1e-12)) * np.exp(alpha) * erf(np.sqrt(alpha))
+    )
 
     ax1.set_facecolor("#ffffff")
     ax1.semilogy(m_vals, f_single, color="#d97706", lw=2.2, label="Einzeln geblättert (1er)")
-    ax1.semilogy(m_vals, f_analytic, "--", color="#2563eb", lw=1.4, label=r"Theorie $\propto \exp(\mu\epsilon M^2 / 2s)$")
+    ax1.semilogy(m_vals, f_analytic, "--", color="#2563eb", lw=1.4, label=r"Kontinuumstheorie ($\alpha = \mu\epsilon M^2 / 2s$)")
     ax1.semilogy(m_vals, f_pack10, color="#64748b", lw=1.7, label="10er-Päckchen (Forscher-Labor)")
     ax1.axhline(400.0, color="#059669", ls=":", lw=1.4, label="Zugkraft Erwachsener (~400 N)")
 
     ax1.set_title("1. Überexponentielle Haltekraft", fontweight="bold", color="#0f172a", fontsize=9.0)
     ax1.set_xlabel("Blattzahl M pro Block")
-    ax1.set_ylabel("Abreißkraft F_max [N] (log)")
+    ax1.set_ylabel(r"Haltekraft $F_{\max}$ [N] (log)")
     ax1.set_ylim(0.1, 5e4)
     ax1.grid(True, which="both", color="#e2e8f0", lw=0.6)
     ax1.legend(loc="upper left", fontsize=6.6, frameon=True, facecolor="#ffffff", edgecolor="#e2e8f0")
@@ -107,8 +110,8 @@ def save_book_svg(out_path: Path, mu: float, eps_mm: float, bridge_mm: float) ->
     ax2.fill_between(y_idx, n_sym, color="#fef3c7", alpha=0.9)
     ax2.plot(y_idx, n_sym, color="#ea580c", lw=2.1)
     ax2.set_title(f"2. Klemmkraft-Profil (M = {m_demo})", fontweight="bold", color="#0f172a", fontsize=9.0)
-    ax2.set_xlabel("Halbseiten-Lage k von der Mitte aus")
-    ax2.set_ylabel("Verstärkung F_N(k) / F_N,außen")
+    ax2.set_xlabel(r"Blattpaar-Lage $\pm k$ von der Mitte")
+    ax2.set_ylabel(r"Verstärkung $F_{N,k} / F_{N,\mathrm{außen}}$")
     ax2.grid(True, color="#e2e8f0", lw=0.6)
 
     fig.tight_layout(pad=0.9)
@@ -163,13 +166,15 @@ def run_interactive(m_sheets: int, mu: float, eps_mm: float, bridge_mm: float, p
         m_half = len(n_prof)
         n_max = max(float(np.max(n_prof)), 1e-6)
         step = max(1, m_half // 12)
+        x_kink_l = min(22.0, -30.0 + bridge_mm)
+        x_kink_r = max(-22.0, 30.0 - bridge_mm)
         for k in range(1, m_half + 1, step):
             yk = 2.0 * k * eps_mm * packet_size
             intensity = min(1.0, np.log1p(n_prof[k - 1]) / np.log1p(n_max))
             col = plt.cm.YlOrRd(0.25 + 0.7 * intensity)
             for sgn in (+1, -1):
-                ax_vis.plot([-30, -20 + bridge_mm, 20], [sgn * 0.5 * yk, sgn * yk, sgn * yk], color=col, lw=1.6)
-                ax_vis.plot([30, 20 - bridge_mm, -20], [sgn * 0.48 * yk, sgn * 0.96 * yk, sgn * 0.96 * yk], color="#0284c7", lw=1.2, alpha=0.7)
+                ax_vis.plot([-30.0, x_kink_l, x_kink_r], [sgn * 0.5 * yk, sgn * yk, sgn * yk], color=col, lw=1.6)
+                ax_vis.plot([30.0, x_kink_r, x_kink_l], [sgn * 0.48 * yk, sgn * 0.96 * yk, sgn * 0.96 * yk], color="#0284c7", lw=1.2, alpha=0.7)
         return (dot,)
 
     _anim = FuncAnimation(fig, update, frames=len(m_vals), interval=150, blit=False)

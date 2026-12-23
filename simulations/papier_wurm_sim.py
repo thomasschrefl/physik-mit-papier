@@ -172,15 +172,11 @@ def timoshenko_bilayer_state(
     # Rotierte Längs-Quelldehnung eps_ss(alpha)
     eps_ss = (p.beta_par * (np.cos(alpha_rad) ** 2) + p.beta_perp * (np.sin(alpha_rad) ** 2)) * dc
 
-    # Verbund-Biegesteifigkeit B nach Satz von Steiner (identisch zum Timoshenko-Nenner!)
+    # Verbund-Biegesteifigkeit B nach Satz von Steiner
     k_mem = (e1_alpha * h1 * e2 * h2) / (e1_alpha * h1 + e2 * h2)
     b_stiff = (p.width_m / 12.0) * (e1_alpha * (h1**3) + e2 * (h2**3)) + p.width_m * k_mem * (d12**2)
 
-    # Timoshenko-Krümmung kappa_s = M_hygro / B
-    denom_timo = 3.0 * ((1.0 + m) ** 2) + (1.0 + m * n) * (m**2 + 1.0 / (m * n))
-    kappa_s = (6.0 * ((1.0 + m) ** 2) * eps_ss) / ((h1 + h2) * denom_timo)
-
-    # Hauptkrümmungen kappa_perp (alpha=90°) und kappa_par (alpha=0°) für Torsionsrate tau_s
+    # Hauptkrümmungen kappa_perp (alpha=90°) und kappa_par (alpha=0°) aus Timoshenko-Formel
     e1_perp = paper_young_modulus_pa(p, 0.5 * np.pi, dc)
     e1_par = paper_young_modulus_pa(p, 0.0, dc)
     n_perp = e2 / e1_perp
@@ -189,6 +185,9 @@ def timoshenko_bilayer_state(
     denom_par = 3.0 * ((1.0 + m) ** 2) + (1.0 + m * n_par) * (m**2 + 1.0 / (m * n_par))
     kappa_perp = (6.0 * ((1.0 + m) ** 2) * (p.beta_perp * dc)) / ((h1 + h2) * denom_perp)
     kappa_par = (6.0 * ((1.0 + m) ** 2) * (p.beta_par * dc)) / ((h1 + h2) * denom_par)
+
+    # Tensorielle Euler-/Mohr-Transformation für Längskrümmung kappa_s und Verdrillung tau_s
+    kappa_s = kappa_par * (np.cos(alpha_rad) ** 2) + kappa_perp * (np.sin(alpha_rad) ** 2)
     tau_s = 0.5 * (kappa_perp - kappa_par) * np.sin(2.0 * alpha_rad)
 
     return kappa_s, b_stiff, tau_s

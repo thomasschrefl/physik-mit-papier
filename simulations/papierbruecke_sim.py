@@ -177,7 +177,7 @@ def save_book_svg(out_path: Path, alpha_deg: float, span_m: float) -> None:
     ax1.set_facecolor("#ffffff")
     ax1.plot(n_vals, sw_crit, color="#059669", lw=2.0, label="Sandwich-Brücke (3 Blatt)")
     ax1.plot(n_vals, zz_crit, color="#d97706", lw=2.2, label="Zickzack-Brücke (1 Blatt)")
-    ax1.plot(n_vals, zz_deflect, ":", color="#2563eb", lw=1.3, label=r"Steifigkeitsgrenze ($w \leq L/20$)")
+    ax1.plot(n_vals, zz_deflect, ":", color="#2563eb", lw=1.3, label=r"Steifigkeitsgrenze ($w_B \leq L/20$)")
 
     # Referenzpunkt aus dem Kinderteil: N = 10 Streifen (c = 2,1 cm, H ≈ 1,8 cm)
     ref10 = bridge_properties(10, alpha_deg, span_m, sandwich=False)
@@ -289,12 +289,15 @@ def run_interactive(n_folds: int, alpha_deg: float, span_m: float, ecc_mm: float
         fontweight="bold",
     )
 
-    n_list = np.arange(4, 52, 2)
+    n_list = np.arange(4, 56, 2)
     f_list = [bridge_properties(int(n), alpha_deg, span_m)["f_crit_n"] for n in n_list]
+    f_defl = [bridge_properties(int(n), alpha_deg, span_m)["f_deflect_n"] for n in n_list]
     f_sw = [bridge_properties(int(n), alpha_deg, span_m, sandwich=True)["f_crit_n"] for n in n_list]
     f_sel = bridge_properties(n_folds, alpha_deg, span_m)["f_crit_n"]
     ax_curve.plot(n_list, f_sw, color="#059669", lw=1.8, label="Sandwich-Brücke (3 Blatt)")
     ax_curve.plot(n_list, f_list, color="#d97706", lw=2.2, label="Zickzack-Brücke (1 Blatt)")
+    ax_curve.plot(n_list, f_defl, ":", color="#2563eb", lw=1.4, label=r"Steifigkeitsgrenze ($w_B \leq L/20$)")
+    ax_curve.set_ylim(0, max(22.0, max(f_sw) * 1.12))
     ax_curve.axvline(n_folds, color="#2563eb", ls=":", lw=1.4, label=f"Gewählt N = {n_folds} ({f_sel:.1f} N)")
     dot, = ax_curve.plot([n_list[0]], [f_list[0]], "o", color="#dc2626", ms=8)
     ax_curve.set_xlabel("Anzahl Zickzack-Stege N")

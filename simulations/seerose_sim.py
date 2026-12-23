@@ -409,18 +409,18 @@ def save_publication_svg(svg_path: Path) -> None:
         ax1.plot(res_std.t, res_std.theta_deg[idx], color=colors_p[idx], lw=lw, label=lbl)
 
     ax1.axhline(96.0, color="#d97706", lw=1.0, ls="--", alpha=0.88)
-    ax1.text(13.6, 99.0, "Freigabe θ_clear = 96° (Totpunkt 90°)", fontsize=6.6, color="#b45309", ha="right")
+    ax1.text(13.6, 99.0, r"Freigabe $\theta_{\mathrm{clear}} = 96^\circ$ (Totpunkt 90°)", fontsize=6.6, color="#b45309", ha="right")
 
     # Sekundärkurve: Durchfeuchtungsgrad xi(t) skaliert auf 0..100 % (als gestrichelte blaue Kurve)
     ax1_r = ax1.twinx()
     ax1_r.plot(res_std.t, res_std.xi * 100.0, color="#2563eb", lw=1.5, ls="-.", alpha=0.75)
-    ax1_r.set_ylabel("Durchfeuchtung ξ = z_f/h [%]", color="#1d4ed8", fontsize=7.6)
+    ax1_r.set_ylabel(r"Durchfeuchtung $\xi = z_f/h$ [%]", color="#1d4ed8", fontsize=7.6)
     ax1_r.tick_params(axis="y", labelcolor="#1d4ed8", labelsize=7.0)
     ax1_r.set_ylim(0.0, 115.0)
 
     ax1.set_title("A. Blatt-für-Blatt-Kaskade (80–90 g/m², 20 °C)", fontweight="bold", color="#0f172a")
     ax1.set_xlabel("Zeit auf dem Wasser t [s]")
-    ax1.set_ylabel("Falzwinkel θ_i(t) [Grad] (0° = offen)")
+    ax1.set_ylabel(r"Falzwinkel $\theta_i(t)$ [Grad] (0° = offen)")
     ax1.set_xlim(0.0, 14.0)
     ax1.set_ylim(0.0, 168.0)
     ax1.grid(True, color="#e2e8f0", lw=0.8)
@@ -436,14 +436,14 @@ def save_publication_svg(svg_path: Path) -> None:
         res_warm.theta_mean_deg,
         color="#dc2626",
         lw=2.2,
-        label=f"Warmes Wasser 45 °C (t_auf = {fmt_s(res_warm.t_open_90)} s)",
+        label=rf"Warmes Wasser 45 °C ($t_{{\mathrm{{auf}}}} = {fmt_s(res_warm.t_open_90)}$ s)",
     )
     ax2.plot(
         res_std.t,
         res_std.theta_mean_deg,
         color="#059669",
         lw=2.2,
-        label=f"Standard 80–90 g/m², 20 °C (t_auf = {fmt_s(res_std.t_open_90)} s)",
+        label=rf"Standard 80–90 g/m², 20 °C ($t_{{\mathrm{{auf}}}} = {fmt_s(res_std.t_open_90)}$ s)",
     )
     ax2.plot(
         res_cold.t,
@@ -451,7 +451,7 @@ def save_publication_svg(svg_path: Path) -> None:
         color="#2563eb",
         lw=2.0,
         ls="--",
-        label=f"Eiswasser 5 °C (t_auf = {fmt_s(res_cold.t_open_90)} s)",
+        label=rf"Eiswasser 5 °C ($t_{{\mathrm{{auf}}}} = {fmt_s(res_cold.t_open_90)}$ s)",
     )
     ax2.plot(
         res_card.t,
@@ -459,7 +459,7 @@ def save_publication_svg(svg_path: Path) -> None:
         color="#d97706",
         lw=2.0,
         ls="-.",
-        label=f"Tonpapier 160 g/m² (t_auf = {fmt_s(res_card.t_open_90)} s)",
+        label=rf"Tonpapier 160 g/m² ($t_{{\mathrm{{auf}}}} = {fmt_s(res_card.t_open_90)}$ s)",
     )
     ax2.plot(
         res_tiss.t,
@@ -475,7 +475,7 @@ def save_publication_svg(svg_path: Path) -> None:
         color="#64748b",
         lw=1.7,
         ls=(0, (3, 2)),
-        label="Wachsmalstift unten (θ_c > 90°, zu)",
+        label=r"Wachsmalstift unten ($\theta_c > 90^\circ$, zu)",
     )
 
     ax2.set_title("B. Forscher-Varianten: Temperatur, Papier & Wachs", fontweight="bold", color="#0f172a")
@@ -520,7 +520,7 @@ def run_interactive(p: SeeroseParams) -> None:
     """Startet eine interaktive Draufsicht-Animation der aufblühenden 6-Blatt-Seerose."""
     if matplotlib.get_backend().lower() == "agg":
         return
-    res = simulate_seerose(p, t_max=30.0)
+    res = simulate_seerose(p, t_max=36.0)
     r0_mm = p.base_apothem_r0 * 1e3
     lp_mm = p.petal_length_lp * 1e3
     b0_mm = res.geom.hinge_width_b0 * 1e3
@@ -550,7 +550,7 @@ def run_interactive(p: SeeroseParams) -> None:
     for idx in range(6):
         ax2.plot(res.t, res.theta_deg[idx], lw=1.6, label=f"Blatt {idx + 1}")
     (cursor,) = ax2.plot([0, 0], [0, 160], color="#dc2626", lw=1.5)
-    ax2.set_xlim(0, 30.0)
+    ax2.set_xlim(0, 36.0)
     ax2.set_ylim(0, 160)
     ax2.set_xlabel("Zeit t [s]")
     ax2.set_ylabel("Falzwinkel θ_i(t) [Grad]")
@@ -597,7 +597,7 @@ def main() -> None:
         return
 
     params = make_paper_preset(args.paper, water_temp_c=args.temp, wax_coated=args.wax)
-    res = simulate_seerose(params, t_max=30.0)
+    res = simulate_seerose(params, t_max=36.0)
     print(
         f"Sorte={params.paper_type} ({params.grammage:.0f} g/m², h={params.thickness_um:.0f} µm) | "
         f"T={params.water_temp_c:.1f} °C | tau_h={res.geom.tau_imbibition_s:.2f} s | "

@@ -408,7 +408,7 @@ def simulate_free_jumper(
             break
 
         ez = float(vertical_field_axis(z, hb_m, p))
-        f_self_img = -(q**2) / (2.0 * f_edge * EPS_0 * area_s + 16.0 * np.pi * EPS_0 * (z**2))
+        f_self_img = -p.image_factor * (q**2) / (2.0 * f_edge * EPS_0 * area_s + 16.0 * np.pi * EPS_0 * (z**2))
         f_pol = f_pol_0 / (1.0 + ((hb_m - z) / ell_pol) ** 2)
         f_elec = q * ez + f_self_img + f_pol
         f_grav = -mass_s * G_ACC
@@ -656,7 +656,7 @@ def run_interactive(mode: str, p: DancerParams, hb_cm: float, surface: str) -> N
         th_deg, q_nc = equilibrium_angle_curve(hs_m, p)
         fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
         fig.suptitle(
-            f"Experiment 18: Aufrichtkurve ({p.paper}, Q_B = {p.charge_nc:.0f} nC)",
+            f"Experiment 18: Aufrichtkurve ({p.paper}, Q_B = {p.balloon_charge_nc:.0f} nC)",
             fontweight="bold",
         )
         ax1.plot(hs_m * 100.0, th_deg, color="#0891b2", lw=2.2, label="θ_eq(h_B) [°]")
