@@ -248,29 +248,29 @@ def make_figure(p: PaperDragonParams, save_svg_path: Path | None = None) -> plt.
     vis_mask = rot_1m["visible"]
 
     ax1.axvspan(-theta_max_exact, theta_max_exact, color="#dcfce7", alpha=0.68,
-                label=f"Sichtfenster |θ| < {_c(theta_max_exact, '.1f')}° (alle 3 Wände frei)")
+                label=rf"Sichtfenster $|\theta| < {_c(theta_max_exact, '.1f')}^\circ$ (alle 3 Wände frei)")
     ax1.axvspan(-54.0, -theta_max_exact, color="#fee2e2", alpha=0.55)
     ax1.axvspan(theta_max_exact, 54.0, color="#fee2e2", alpha=0.55, label="Rand-Verdeckung (Illusion bricht)")
 
     psi_1m = np.where(vis_mask, rot_1m["psi_perc_deg"], np.nan)
     psi_04m = np.where(vis_mask, rot_04m["psi_perc_deg"], np.nan)
 
-    ax1.plot(theta_grid, 2.0 * theta_grid, color="#94a3b8", ls=":", lw=1.4, label="Fernfeld-Limit ψ = 2θ (G = 2,00)")
+    ax1.plot(theta_grid, 2.0 * theta_grid, color="#94a3b8", ls=":", lw=1.4, label=r"Fernfeld-Limit $\psi = 2\theta$ ($G = 2{,}00$)")
     ax1.plot(theta_grid, psi_1m, color="#7c3aed", lw=2.4,
-             label=f"Hohl-Drache D = 1,0 m (G = {_c(rot_1m['gain_zero'])})")
+             label=rf"Hohl-Drache $D = 1{{,}}0\,$m ($G = {_c(rot_1m['gain_zero'])}$)")
     ax1.plot(theta_grid, psi_04m, color="#2563eb", lw=1.85, ls="--",
-             label=f"Nahbereich D = 0,4 m (G = {_c(rot_04m['gain_zero'])})")
+             label=rf"Nahbereich $D = 0{{,}}4\,$m ($G = {_c(rot_04m['gain_zero'])}$)")
     if save_svg_path is None and abs(p.distance_m - 1.0) > 1e-3 and abs(p.distance_m - 0.4) > 1e-3:
         rot_usr = compute_apparent_rotation(p, theta_grid, distance_m=p.distance_m)
         ax1.plot(theta_grid, np.where(vis_mask, rot_usr["psi_perc_deg"], np.nan), color="#ea580c", lw=2.0,
-                 label=f"Gewählt D = {_c(p.distance_m)} m (G = {_c(rot_usr['gain_zero'])})")
-    ax1.plot(theta_grid, theta_grid, color="#059669", lw=1.5, ls="-.", label="Direkter Blickkontakt ψ = θ")
+                 label=rf"Gewählt $D = {_c(p.distance_m)}\,$m ($G = {_c(rot_usr['gain_zero'])}$)")
+    ax1.plot(theta_grid, theta_grid, color="#059669", lw=1.5, ls="-.", label=r"Direkter Blickkontakt $\psi = \theta$")
 
     ax1.axhline(0.0, color="#cbd5e1", lw=0.8)
     ax1.axvline(0.0, color="#cbd5e1", lw=0.8)
-    ax1.set_title("A. Projektive Scheinrotation ψ_perc(θ) & 44,5°-Kegel", fontweight="bold")
-    ax1.set_xlabel("Betrachter-Positionswinkel θ [°]")
-    ax1.set_ylabel("Scheinbare Kopfdrehung ψ_perc [°]")
+    ax1.set_title(r"A. Projektive Scheinrotation $\psi_{\mathrm{perc}}(\theta)$ & 44,5°-Kegel", fontweight="bold")
+    ax1.set_xlabel(r"Betrachter-Positionswinkel $\theta$ [°]")
+    ax1.set_ylabel(r"Scheinbare Kopfdrehung $\psi_{\mathrm{perc}}$ [°]")
     ax1.set_xlim(-54.0, 54.0)
     ax1.set_ylim(-95.0, 95.0)
     ax1.grid(True, ls=":", alpha=0.55)
@@ -280,10 +280,10 @@ def make_figure(p: PaperDragonParams, save_svg_path: Path | None = None) -> plt.
     ax_in = ax1.inset_axes([0.55, 0.09, 0.41, 0.28])
     th_sub = np.linspace(-42.0, 42.0, 169)
     r_sub = compute_apparent_rotation(p, th_sub, distance_m=1.00)
-    ax_in.plot(th_sub, r_sub["delta_hol_deg"], color="#ea580c", lw=1.7, label="Hohl (+δ)")
-    ax_in.plot(th_sub, r_sub["delta_conv0_deg"], color="#475569", lw=1.5, ls="--", label="Konvex (−δ)")
+    ax_in.plot(th_sub, r_sub["delta_hol_deg"], color="#ea580c", lw=1.7, label=r"Hohl ($+\delta$)")
+    ax_in.plot(th_sub, r_sub["delta_conv0_deg"], color="#475569", lw=1.5, ls="--", label=r"Konvex ($-\delta$)")
     ax_in.axhline(0.0, color="#94a3b8", lw=0.7)
-    ax_in.set_title("Parallaxe δ(θ) bei 1 m [°]", fontsize=6.7, fontweight="bold")
+    ax_in.set_title(r"Parallaxe $\delta(\theta)$ bei 1 m [°]", fontsize=6.7, fontweight="bold")
     ax_in.tick_params(labelsize=6.2)
     ax_in.grid(True, ls=":", alpha=0.45)
     ax_in.legend(loc="upper left", fontsize=6.0, framealpha=0.9)
@@ -300,17 +300,17 @@ def make_figure(p: PaperDragonParams, save_svg_path: Path | None = None) -> plt.
     dc_b = float(inv_bino["d_crit_m"])
     h_mm = 1e3 * p.hollow_depth_m
 
-    ax2.axhspan(0.0, 52.0, color="#ecfdf5", alpha=0.68, label="Konvexe 3D-Schnauze (Illusion aktiv: ẑ > 0)")
-    ax2.axhspan(-52.0, 0.0, color="#fff7ed", alpha=0.70, label="Reale Hohl-Ecke erkannt (ẑ < 0)")
+    ax2.axhspan(0.0, 52.0, color="#ecfdf5", alpha=0.68, label=r"Konvexe 3D-Schnauze (Illusion aktiv: $\hat{z} > 0$)")
+    ax2.axhspan(-52.0, 0.0, color="#fff7ed", alpha=0.70, label=r"Reale Hohl-Ecke erkannt ($\hat{z} < 0$)")
 
     ax2.plot(d_grid, inv_cam["z_map_mm"], color="#059669", ls=":", lw=1.9,
-             label=f"Handy-Kamera (2D): ẑ = +{h_mm:.0f} mm überall")
+             label=rf"Handy-Kamera (2D): $\hat{{z}} = +{h_mm:.0f}\,$mm überall")
     ax2.plot(d_grid, inv_mono["z_map_mm"], color="#7c3aed", lw=2.35,
-             label=f"1 Auge offen (monokular): D_krit = {_c(dc_m)} m")
+             label=rf"1 Auge offen (monokular): $D_{{\mathrm{{krit}}}} = {_c(dc_m)}\,$m")
     ax2.plot(d_grid, inv_bino["z_map_mm"], color="#ea580c", lw=2.25, ls="--",
-             label=f"2 Augen offen (b = {1e3*p.ipd_m:.0f} mm): D_krit = {_c(dc_b)} m")
+             label=rf"2 Augen offen ($b = {1e3*p.ipd_m:.0f}\,$mm): $D_{{\mathrm{{krit}}}} = {_c(dc_b)}\,$m")
     if save_svg_path is None:
-        ax2.axvline(p.distance_m, color="#0284c7", ls="-.", lw=1.4, label=f"Gewählt D = {_c(p.distance_m)} m ({p.mode})")
+        ax2.axvline(p.distance_m, color="#0284c7", ls="-.", lw=1.4, label=rf"Gewählt $D = {_c(p.distance_m)}\,$m ({p.mode})")
 
     ax2.axhline(0.0, color="#334155", lw=1.0)
     ax2.plot([dc_m, dc_b], [0.0, 0.0], "o", color="#0f172a", ms=5.0, zorder=5)
@@ -337,14 +337,14 @@ def make_figure(p: PaperDragonParams, save_svg_path: Path | None = None) -> plt.
     # Zweite Achse rechts: Inversions-Wahrscheinlichkeit P_inv(D) [%] für 2 Augen
     ax2_r = ax2.twinx()
     ax2_r.plot(d_grid, inv_bino["p_inv_pct"], color="#2563eb", lw=1.45, ls="-.", alpha=0.85,
-               label="P_inv(D) binokular [%]")
-    ax2_r.set_ylabel("Inversions-Wahrscheinlichkeit P_inv [%]", color="#1d4ed8")
+               label=r"$P_{\mathrm{inv}}(D)$ binokular [%]")
+    ax2_r.set_ylabel(r"Inversions-Wahrscheinlichkeit $P_{\mathrm{inv}}$ [%]", color="#1d4ed8")
     ax2_r.tick_params(axis="y", labelcolor="#1d4ed8")
     ax2_r.set_ylim(-5.0, 105.0)
 
-    ax2.set_title("B. Bayessche Tiefeninversion (D⁻⁴-Stereopsis) & Ein-Augen-Trick", fontweight="bold")
-    ax2.set_xlabel("Betrachtungsabstand D [m]")
-    ax2.set_ylabel("Wahrgenommene Nasentiefe ẑ_MAP [mm]")
+    ax2.set_title(r"B. Bayessche Tiefeninversion ($D^{-4}$-Stereopsis) & Ein-Augen-Trick", fontweight="bold")
+    ax2.set_xlabel(r"Betrachtungsabstand $D$ [m]")
+    ax2.set_ylabel(r"Wahrgenommene Nasentiefe $\hat{z}_{\mathrm{MAP}}$ [mm]")
     ax2.set_xlim(0.15, 2.40)
     ax2.set_ylim(-52.0, 52.0)
     ax2.grid(True, ls=":", alpha=0.55)

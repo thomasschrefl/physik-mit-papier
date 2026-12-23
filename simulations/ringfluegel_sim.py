@@ -571,7 +571,7 @@ def save_publication_svg(svg_path: Path) -> None:
     color_r = "#ea580c"
     color_e = "#2563eb"
 
-    ln1 = ax2.plot(ratios, ranges, color=color_r, lw=2.3, label="Flugweite x_max [m]")
+    ln1 = ax2.plot(ratios, ranges, color=color_r, lw=2.3, label=r"Flugweite $x_{\mathrm{max}}$ [m]")
     ax2.axvline(1.0, color="#64748b", lw=1.1, ls=":")
     idx_circ = int(np.argmin(np.abs(ratios - 1.0)))
     ax2.scatter([1.0], [ranges[idx_circ]], color="#0f172a", s=26, zorder=5)
@@ -587,7 +587,7 @@ def save_publication_svg(svg_path: Path) -> None:
 
     ax2.set_title("B. Elliptische Ring-Verformung (Umfänge U₁, U₂ fest)", fontweight="bold", color="#0f172a")
     ax2.set_xlabel("Achsenverhältnis a / b (hoch-oval < 1 < breit-oval)")
-    ax2.set_ylabel("Flugweite x_max [m]", color=color_r)
+    ax2.set_ylabel(r"Flugweite $x_{\mathrm{max}}$ [m]", color=color_r)
     ax2.tick_params(axis="y", labelcolor=color_r)
     ax2.set_xlim(0.60, 1.75)
     ax2.grid(True, color="#e2e8f0", lw=0.8)

@@ -298,7 +298,14 @@ def save_book_svg(out_path: Path, spin0: float = 65.0) -> None:
     ax2.set_xlim(0.0, 18.0)
     ax2.set_ylim(0.0, 86.0)
     ax2.grid(True, color="#e2e8f0", lw=0.6)
-    ax2.legend(loc="center right", fontsize=6.5, frameon=True, facecolor="#ffffff", edgecolor="#e2e8f0")
+    ax2.legend(
+        loc="center left",
+        bbox_to_anchor=(0.09, 0.52),
+        fontsize=6.4,
+        frameon=True,
+        facecolor="#ffffff",
+        edgecolor="#e2e8f0",
+    )
 
     fig.tight_layout(pad=0.9)
     out_path.parent.mkdir(parents=True, exist_ok=True)

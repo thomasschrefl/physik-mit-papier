@@ -193,6 +193,7 @@ def save_book_svg(out_path: Path) -> None:
     plt.rcParams.update({
         "font.family": "sans-serif",
         "font.sans-serif": ["DejaVu Sans"],
+        "mathtext.fontset": "dejavusans",
         "font.size": 8.4,
         "axes.edgecolor": "#cbd5e1",
         "axes.linewidth": 0.9,
@@ -212,15 +213,15 @@ def save_book_svg(out_path: Path) -> None:
     ax1.set_facecolor("#ffffff")
     ax1.axhspan(m_bruch, 4.5, color="#dcfce7", alpha=0.55)
     ax1.semilogx(v_grid, m_news, color="#d97706", lw=2.2, label="Große Zeitung (glatt, 70×50 cm)")
-    ax1.semilogx(v_grid, m_wavy, "--", color="#2563eb", lw=1.6, label="Wellig / Luftblasen (h₀ = 1,35 mm)")
+    ax1.semilogx(v_grid, m_wavy, "--", color="#2563eb", lw=1.6, label=r"Wellig / Luftblasen ($h_0$ = 1,35 mm)")
     ax1.semilogx(v_grid, m_a5, color="#64748b", lw=1.6, label="Kleines Notizblatt (DIN A5)")
     ax1.semilogx(v_grid, m_fold, ":", color="#94a3b8", lw=1.6, label="Gefaltete Zeitung (16 g)")
     m_str = f"{m_bruch:.2f}".replace(".", ",")
     ax1.axhline(m_bruch, color="#059669", ls="-.", lw=1.4, label=f"Bruchgrenze Holz ({m_str} Nm)")
 
     ax1.set_title("1. Geschwindigkeits-Schwelle & Fläche", fontweight="bold", color="#0f172a", fontsize=8.9)
-    ax1.set_xlabel("Schlaggeschwindigkeit v₀ [m/s] (log)")
-    ax1.set_ylabel("Max. Kantenmoment M_max [Nm]")
+    ax1.set_xlabel(r"Schlaggeschwindigkeit $v_0$ [m/s] (log)")
+    ax1.set_ylabel(r"Max. Kantenmoment $M_{\mathrm{max}}$ [Nm]")
     ax1.set_xlim(0.02, 7.0)
     ax1.set_ylim(0.0, 4.35)
     ax1.grid(True, which="both", color="#e2e8f0", lw=0.55)
@@ -240,8 +241,8 @@ def save_book_svg(out_path: Path) -> None:
     ax2.axhline(m_bruch, color="#059669", ls="-.", lw=1.3)
 
     ax2.set_title("2. Zeitlupe vs. Blitz-Schlag", fontweight="bold", color="#0f172a", fontsize=8.9)
-    ax2.set_xlabel("Abwärtsweg der Hand w_Hand [mm]")
-    ax2.set_ylabel("Biegemoment M_Kante [Nm]")
+    ax2.set_xlabel(r"Abwärtsweg der Hand $w_{\mathrm{Hand}}$ [mm]")
+    ax2.set_ylabel(r"Biegemoment $M_{\mathrm{Kante}}$ [Nm]")
     ax2.set_xlim(0, 75)
     ax2.set_ylim(0, 3.85)
     ax2.grid(True, color="#e2e8f0", lw=0.6)
@@ -274,9 +275,9 @@ def run_interactive(
 
     fig, (ax_vis, ax_m) = plt.subplots(1, 2, figsize=(10.2, 4.3))
     status_str = "BRUCH an Tischkante!" if res.broke else "Zeitung/Leiste hebt ab (kein Bruch)"
-    fig.suptitle(f"Experiment 2: Unbesiegbare Luftdruck-Zeitung — v₀ = {v0:.2f} m/s ({status_str})", fontweight="bold")
+    fig.suptitle(f"Experiment 2: Unbesiegbare Luftdruck-Zeitung — $v_0$ = {v0:.2f} m/s ({status_str})", fontweight="bold")
 
-    ax_m.plot(res.t * 1e3, res.m_kante, color="#d97706", lw=2, label="M_Kante(t)")
+    ax_m.plot(res.t * 1e3, res.m_kante, color="#d97706", lw=2, label=r"$M_{\mathrm{Kante}}(t)$")
     ax_m.axhline(res.m_bruch, color="#059669", ls="--", label="Bruchmoment Holz")
     dot, = ax_m.plot([res.t[0] * 1e3], [res.m_kante[0]], "o", color="#dc2626", ms=7)
     ax_m.set_xlabel("Zeit t [ms]")

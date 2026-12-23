@@ -383,6 +383,9 @@ def save_publication_svg(svg_path: Path) -> None:
     def fmt1(val: float) -> str:
         return f"{val:.1f}".replace(".", ",")
 
+    def fmt1m(val: float) -> str:
+        return f"{val:.1f}".replace(".", "{,}")
+
     # --- PLOT A: Geschwindigkeit U(t) der Düsen-Varianten + Schüssel-Oberflächenspannung ---
     ax1.set_facecolor("#f8fafc")
     ax1.plot(
@@ -390,14 +393,14 @@ def save_publication_svg(svg_path: Path) -> None:
         r_wide.speed * 100.0,
         color="#0284c7",
         lw=2.2,
-        label=rf"Boot 2: Breit $w_n = 8\,$mm ($U_{{\max}} = {fmt1(r_wide.peak_speed_cms)}$ cm/s)",
+        label=rf"Boot 2: Breit $w_n = 8\,$mm ($U_{{\max}} = {fmt1m(r_wide.peak_speed_cms)}$ cm/s)",
     )
     ax1.plot(
         r_std.t,
         r_std.speed * 100.0,
         color="#059669",
         lw=2.2,
-        label=rf"Boot 1: Standard $w_n = 4\,$mm ($U_{{\max}} = {fmt1(r_std.peak_speed_cms)}$ cm/s)",
+        label=rf"Boot 1: Standard $w_n = 4\,$mm ($U_{{\max}} = {fmt1m(r_std.peak_speed_cms)}$ cm/s)",
     )
     ax1.plot(
         r_nar.t,
@@ -405,7 +408,7 @@ def save_publication_svg(svg_path: Path) -> None:
         color="#d97706",
         lw=2.0,
         ls="-.",
-        label=rf"Boot 3: Schmal $w_n = 2\,$mm ($U_{{\max}} = {fmt1(r_nar.peak_speed_cms)}$ cm/s)",
+        label=rf"Boot 3: Schmal $w_n = 2\,$mm ($U_{{\max}} = {fmt1m(r_nar.peak_speed_cms)}$ cm/s)",
     )
     ax1.plot(
         r_dead.t,
@@ -471,7 +474,7 @@ def save_publication_svg(svg_path: Path) -> None:
     ax2.legend(loc="upper left", fontsize=6.3, framealpha=0.94, edgecolor="#cbd5e1")
 
     # Inset rechts unten in Plot B: 2D-Draufsicht der Uhrzeigersinn-Kreisbahn von Boot 4
-    ax_in = ax2.inset_axes([0.55, 0.16, 0.41, 0.50])
+    ax_in = ax2.inset_axes([0.60, 0.12, 0.37, 0.39])
     ax_in.set_facecolor("#ecfeff")
     x_cm_tr = r_spin.x * 100.0
     y_cm_tr = r_spin.y * 100.0

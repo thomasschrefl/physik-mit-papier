@@ -469,7 +469,7 @@ def simulate_free_jumper(
 
 def save_publication_svg(svg_path: Path) -> None:
     """Erzeugt die zweigeteilte Publikations-SVG für den Physik-Anhang (Anhang A)."""
-    heights_m = np.linspace(0.008, 0.14, 110)
+    heights_m = np.linspace(0.008, 0.135, 130)
     p_tis = make_dancer_preset("tissue", charge_nc=-240.0)
     p_cop = make_dancer_preset("copy", charge_nc=-240.0)
     p_hum = make_dancer_preset("tissue", charge_nc=-110.0)
@@ -505,7 +505,7 @@ def save_publication_svg(svg_path: Path) -> None:
         th_tis,
         color="#0891b2",
         lw=2.25,
-        label="1 Lage Taschentuch (16 g/m², |Q_B|=240 nC)",
+        label=r"1 Lage Taschentuch (16 g/m², $|Q_B|=240\,$nC)",
     )
     ax1.plot(
         h_cm,
@@ -513,7 +513,7 @@ def save_publication_svg(svg_path: Path) -> None:
         color="#059669",
         lw=1.85,
         ls="-.",
-        label="Schwache Ladung / feucht (16 g/m², 110 nC)",
+        label=r"Schwache Ladung / feucht (16 g/m², $|Q_B|=110\,$nC)",
     )
     ax1.plot(
         h_cm,
@@ -521,37 +521,37 @@ def save_publication_svg(svg_path: Path) -> None:
         color="#ea580c",
         lw=2.1,
         ls="--",
-        label="Kopierpapier 5× schwerer (80 g/m², 240 nC)",
+        label=r"Kopierpapier 5× schwerer (80 g/m², $|Q_B|=240\,$nC)",
     )
 
-    ax1.set_title("A. Aufrichtwinkel θ_eq(h_B) & 3er-La-Ola-Welle", fontweight="bold", color="#0f172a")
-    ax1.set_xlabel("Ballon-Abstand über dem Tisch h_B [cm]")
-    ax1.set_ylabel("Aufrichtwinkel θ_eq [°]")
-    ax1.set_xlim(0.8, 14.0)
-    ax1.set_ylim(0.0, 96.0)
-    ax1.invert_xaxis()  # Rechts = weit weg (14 cm), links = Ballon nähert sich (1 cm)
+    ax1.set_title(r"A. Aufrichtwinkel $\theta_{\mathrm{eq}}(h_B)$ & 3er-La-Ola-Welle", fontweight="bold", color="#0f172a")
+    ax1.set_xlabel(r"Ballon-Abstand über dem Tisch $h_B$ [cm]")
+    ax1.set_ylabel(r"Aufrichtwinkel $\theta_{\mathrm{eq}}$ [°]")
+    ax1.set_xlim(13.5, 0.8)  # Links = weit weg (13,5 cm), rechts = Ballon nähert sich (0,8 cm)
+    ax1.set_ylim(0.0, 114.0)
+    ax1.set_yticks([0, 15, 30, 45, 60, 75, 90])
     ax1.grid(True, color="#e2e8f0", lw=0.8)
-    ax1.legend(loc="upper right", fontsize=6.0, framealpha=0.94, edgecolor="#cbd5e1")
+    ax1.legend(loc="upper left", fontsize=5.8, framealpha=0.95, edgecolor="#cbd5e1")
 
-    # Inset in Plot A (Mitte rechts, sauber oberhalb der 10°-Kopierpapier-Linie)
-    ax_in = ax1.inset_axes([0.46, 0.25, 0.50, 0.40])
+    # Inset in Plot A (im freien Fenster h_B = 5,3..9,4 cm zwischen 10°-Basis und >67°-Taschentuchkurve)
+    ax_in = ax1.inset_axes([0.32, 0.22, 0.33, 0.25])
     ax_in.set_facecolor("#ecfeff")
-    ax_in.plot(wave.t, wave.theta_deg[0], color="#2563eb", lw=1.4, label="T1")
-    ax_in.plot(wave.t, wave.theta_deg[1], color="#059669", lw=1.55, label="T2")
-    ax_in.plot(wave.t, wave.theta_deg[2], color="#d97706", lw=1.4, label="T3")
+    ax_in.plot(wave.t, wave.theta_deg[0], color="#2563eb", lw=1.3, label="T1")
+    ax_in.plot(wave.t, wave.theta_deg[1], color="#059669", lw=1.45, label="T2")
+    ax_in.plot(wave.t, wave.theta_deg[2], color="#d97706", lw=1.3, label="T3")
     ax_in.set_xlim(0.0, 2.4)
     ax_in.set_ylim(8.0, 92.0)
-    ax_in.set_title("La-Ola-Überflug (h_B = 7,2 cm)", fontsize=6.1, fontweight="bold", pad=2.0)
-    ax_in.set_xlabel("t [s]", fontsize=5.8, labelpad=1.0)
-    ax_in.set_ylabel("θ_k [°]", fontsize=5.8, labelpad=1.0)
-    ax_in.tick_params(labelsize=5.6, pad=1.2)
+    ax_in.set_title(r"La-Ola-Überflug ($h_B = 7{,}2\,$cm)", fontsize=5.7, fontweight="bold", pad=1.6)
+    ax_in.set_xlabel("t [s]", fontsize=5.5, labelpad=0.6)
+    ax_in.set_ylabel(r"$\theta_k$ [°]", fontsize=5.5, labelpad=0.6)
+    ax_in.tick_params(labelsize=5.2, pad=0.9)
     ax_in.grid(True, color="#bae6fd", lw=0.5)
-    ax_in.legend(loc="upper right", fontsize=5.3, ncol=3, handlelength=1.1, columnspacing=0.6, framealpha=0.88)
+    ax_in.legend(loc="upper right", fontsize=4.9, ncol=3, handlelength=0.9, columnspacing=0.45, framealpha=0.88)
 
     # --- PLOT B: Volta-Hüpfzyklus z(t) & Ladungsumkehr q(t) des freien Mini-Springers ---
     ax2.set_facecolor("#f8fafc")
     ax2.axhline(4.5, color="#dc2626", lw=1.2, ls=":", alpha=0.85)
-    ax2.text(0.04, 4.62, "Ballonunterseite h_B = 4,5 cm", fontsize=6.3, fontweight="bold", color="#b91c1c")
+    ax2.text(0.04, 4.62, r"Ballonunterseite $h_B = 4{,}5\,$cm", fontsize=6.3, fontweight="bold", color="#b91c1c")
 
     ax2.plot(
         jmp_met.t,

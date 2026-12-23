@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-schraubenquader_sim.py — Simulation zu Experiment Nr. 10: Der Salto-Schraubenquader (Dzhanibekov)
+schraubenquader_sim.py — Simulation zu Experiment Nr. 10: Der Salto-Schraubenquader (Dschanibekow)
 
 Berechnet aus der exakten Hohlquader-Geometrie (90 x 52 x 20 mm, Tonkarton 250 g/m^2)
 und zwei 2-Cent-Münzen (m_c = 3,06 g, Ø 18,75 mm) den Hauptträgheitstensor für
@@ -255,9 +255,21 @@ def save_book_svg(out_path: Path, omega0: float = 18.0, delta_deg: float = 4.5) 
     ax1.set_xlabel("Flugzeit t [s]")
     ax1.set_ylabel(r"Normierte Drehrate $\omega_i / \Omega_0$")
     ax1.set_xlim(0.0, 1.45)
-    ax1.set_ylim(-1.18, 1.25)
+    ax1.set_ylim(-1.16, 1.72)
     ax1.grid(True, color="#e2e8f0", lw=0.6)
-    ax1.legend(loc="lower left", fontsize=6.2, frameon=True, facecolor="#ffffff", edgecolor="#e2e8f0")
+    ax1.legend(
+        loc="upper center",
+        ncol=2,
+        fontsize=5.55,
+        columnspacing=0.8,
+        handlelength=1.45,
+        handletextpad=0.4,
+        borderpad=0.28,
+        labelspacing=0.24,
+        frameon=True,
+        facecolor="#ffffff",
+        edgecolor="#e2e8f0",
+    )
 
     # -------------------------------------------------------------------------
     # Plot 2: Flip-Dauer t_flip(delta_0) — Elliptisches Integral vs. Asymptotik & ODE

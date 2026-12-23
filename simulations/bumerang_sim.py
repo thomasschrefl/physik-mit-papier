@@ -367,7 +367,7 @@ def save_publication_svg(svg_path: Path) -> None:
     ax1.annotate(
         "Abwurf & Fang",
         xy=(0.0, 0.0),
-        xytext=(-0.87, -0.58),
+        xytext=(-0.89, -0.32),
         fontsize=7.3,
         fontweight="bold",
         color="#0f172a",

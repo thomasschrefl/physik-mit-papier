@@ -385,8 +385,8 @@ def save_book_figure(svg_path: Path) -> None:
     fig.patch.set_facecolor("white")
 
     # --- LINKS (A): Entfaltungsdynamik theta(t), Falzbarriere & Membran-Endanschlag ---
-    ax1.axhline(155.0, color="#dc2626", linestyle="--", linewidth=1.15, label="Membran-Stopp θ_max = 155°")
-    ax1.axhline(28.0, color="#d97706", linestyle=":", linewidth=1.2, label="Falzbarriere θ_crit = 28°")
+    ax1.axhline(155.0, color="#dc2626", linestyle="--", linewidth=1.15, label=r"Membran-Stopp $\theta_{\max} = 155^\circ$")
+    ax1.axhline(28.0, color="#d97706", linestyle=":", linewidth=1.2, label=r"Falzbarriere $\theta_{\mathrm{crit}} = 28^\circ$")
     ax1.axhspan(0.0, 28.0, color="#fef3c7", alpha=0.45)
 
     ax1.plot(res_a4.t * 1e3, res_a4.theta_deg, color="#7c3aed", linewidth=2.3, label="DIN A4 Kopierpapier (14 m/s)")
@@ -395,9 +395,9 @@ def save_book_figure(svg_path: Path) -> None:
     ax1.plot(res_card.t * 1e3, res_card.theta_deg, color="#ea580c", linewidth=1.9, label="Zeichenkarton (250 g/m², klemmt)")
     ax1.plot(res_slow.t * 1e3, res_slow.theta_deg, color="#64748b", linestyle=":", linewidth=1.8, label="DIN A4 langsamer Schwung (6 m/s)")
 
-    tau_str = f"{res_a4.tau_stop_ms:.2f}".replace(".", ",")
+    tau_str = f"{res_a4.tau_stop_ms:.2f}".replace(".", "{,}")
     ax1.annotate(
-        f"harter Stopp\n(τ_stop = {tau_str} ms)",
+        "harter Stopp\n" + rf"($\tau_{{\mathrm{{stop}}}} = {tau_str}\,$ms)",
         xy=(res_a4.t_impact_ms, 155.0),
         xytext=(58.5, 62.0),
         ha="center",
@@ -407,9 +407,9 @@ def save_book_figure(svg_path: Path) -> None:
         arrowprops=dict(arrowstyle="->", color="#7c3aed", lw=1.05),
     )
 
-    ax1.set_title("A. Entfaltung θ(t): Falzbarriere & Membran-Stopp", fontweight="bold", color="#0f172a")
-    ax1.set_xlabel("Zeit t während des Schwungs [ms]")
-    ax1.set_ylabel("Entfaltungswinkel θ(t) [Grad]")
+    ax1.set_title(r"A. Entfaltung $\theta(t)$: Falzbarriere & Membran-Stopp", fontweight="bold", color="#0f172a")
+    ax1.set_xlabel(r"Zeit $t$ während des Schwungs [ms]")
+    ax1.set_ylabel(r"Entfaltungswinkel $\theta(t)$ [Grad]")
     ax1.set_xlim(40.0, 110.0)
     ax1.set_ylim(-3.0, 172.0)
     ax1.grid(True, linestyle="--", alpha=0.35)
@@ -425,21 +425,21 @@ def save_book_figure(svg_path: Path) -> None:
             "#059669",
             "-.",
             2.0,
-            f"DIN A3 Zeitung ({_c(res_a3.p_peak_pa)} Pa | {_c(res_a3.lp_peak_db)} dB, f₀={res_a3.geom.f_cavity_hz:.0f} Hz)",
+            rf"DIN A3 Zeitung ({_c(res_a3.p_peak_pa)} Pa | {_c(res_a3.lp_peak_db)} dB, $f_0={res_a3.geom.f_cavity_hz:.0f}\,$Hz)",
         ),
         (
             res_a4,
             "#7c3aed",
             "-",
             2.3,
-            f"DIN A4 Standard ({_c(res_a4.p_peak_pa)} Pa | {_c(res_a4.lp_peak_db)} dB, f₀={res_a4.geom.f_cavity_hz:.0f} Hz)",
+            rf"DIN A4 Standard ({_c(res_a4.p_peak_pa)} Pa | {_c(res_a4.lp_peak_db)} dB, $f_0={res_a4.geom.f_cavity_hz:.0f}\,$Hz)",
         ),
         (
             res_a5,
             "#2563eb",
             "--",
             1.85,
-            f"DIN A5 Mini ({_c(res_a5.p_peak_pa)} Pa | {_c(res_a5.lp_peak_db)} dB, f₀={res_a5.geom.f_cavity_hz:.0f} Hz)",
+            rf"DIN A5 Mini ({_c(res_a5.p_peak_pa)} Pa | {_c(res_a5.lp_peak_db)} dB, $f_0={res_a5.geom.f_cavity_hz:.0f}\,$Hz)",
         ),
     ]:
         dt_ms = res.t * 1e3 - res.t_impact_ms
@@ -449,7 +449,7 @@ def save_book_figure(svg_path: Path) -> None:
     ax2.axhline(0.0, color="#334155", linewidth=0.9)
     ax2.axvline(0.0, color="#dc2626", linestyle=":", linewidth=1.0)
     ax2.annotate(
-        "Überdruck-Knallpuls\n(Luft-Stopp d²V/dt² ≪ 0)",
+        "Überdruck-Knallpuls\n" + r"(Luft-Stopp $\mathrm{d}^2V/\mathrm{d}t^2 \ll 0$)",
         xy=(0.28, res_a4.p_peak_pa),
         xytext=(1.55, res_a4.p_peak_pa * 0.92),
         fontsize=7.3,
@@ -458,9 +458,9 @@ def save_book_figure(svg_path: Path) -> None:
         arrowprops=dict(arrowstyle="->", color="#7c3aed", lw=1.0),
     )
 
-    ax2.set_title("B. Schalldruckpuls p'(t_ret − t_stop) in r = 1,0 m Abstand", fontweight="bold", color="#0f172a")
-    ax2.set_xlabel("Retardierte Zeit nach Anschlag (t − r/c₀) − t_stop [ms]")
-    ax2.set_ylabel("Schalldruck p'(1 m) [Pa]")
+    ax2.set_title(r"B. Schalldruckpuls $p'(t_{\mathrm{ret}} - t_{\mathrm{stop}})$ in $r = 1{,}0\,$m Abstand", fontweight="bold", color="#0f172a")
+    ax2.set_xlabel(r"Retardierte Zeit nach Anschlag $(t - r/c_0) - t_{\mathrm{stop}}$ [ms]")
+    ax2.set_ylabel(r"Schalldruck $p'(1\,\mathrm{m})$ [Pa]")
     ax2.set_xlim(-1.6, 5.8)
     y_lim = max(res_a3.p_peak_pa, res_a4.p_peak_pa) * 1.24
     ax2.set_ylim(-0.78 * y_lim, y_lim)

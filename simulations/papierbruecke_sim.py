@@ -159,6 +159,7 @@ def save_book_svg(out_path: Path, alpha_deg: float, span_m: float) -> None:
     plt.rcParams.update({
         "font.family": "sans-serif",
         "font.sans-serif": ["DejaVu Sans"],
+        "mathtext.fontset": "dejavusans",
         "font.size": 8.4,
         "axes.edgecolor": "#cbd5e1",
         "axes.linewidth": 0.9,
@@ -193,8 +194,8 @@ def save_book_svg(out_path: Path, alpha_deg: float, span_m: float) -> None:
     )
 
     ax1.set_title("1. Faltwerk-Brücke: Optimale Rippenzahl", fontweight="bold", color="#0f172a", fontsize=8.9)
-    ax1.set_xlabel("Anzahl der Zickzack-Stege N (bei α = 59°)")
-    ax1.set_ylabel("Traglast Mittellast F_krit [N]")
+    ax1.set_xlabel(r"Anzahl der Zickzack-Stege $N$ (bei $\alpha$ = 59°)")
+    ax1.set_ylabel(r"Traglast Mittellast $F_{\mathrm{krit}}$ [N]")
     ax1.set_xlim(4, 54)
     ax1.set_ylim(0, 22.0)
     ax1.grid(True, color="#e2e8f0", lw=0.6)
@@ -228,7 +229,7 @@ def save_book_svg(out_path: Path, alpha_deg: float, span_m: float) -> None:
 
     gam_str = f"{gamma_cyl:.2f}".replace(".", ",")
     ax2.set_title(f"2. Säulentest (U = 28 cm, γ = {gam_str})", fontweight="bold", color="#0f172a", fontsize=8.9)
-    ax2.set_ylabel("Kollapslast F_max [N]")
+    ax2.set_ylabel(r"Kollapslast $F_{\mathrm{max}}$ [N]")
     ax2.set_ylim(0, 64)
     ax2.grid(True, axis="y", color="#e2e8f0", lw=0.6)
 
@@ -300,8 +301,8 @@ def run_interactive(n_folds: int, alpha_deg: float, span_m: float, ecc_mm: float
     ax_curve.set_ylim(0, max(22.0, max(f_sw) * 1.12))
     ax_curve.axvline(n_folds, color="#2563eb", ls=":", lw=1.4, label=f"Gewählt N = {n_folds} ({f_sel:.1f} N)")
     dot, = ax_curve.plot([n_list[0]], [f_list[0]], "o", color="#dc2626", ms=8)
-    ax_curve.set_xlabel("Anzahl Zickzack-Stege N")
-    ax_curve.set_ylabel("Kritische Mittellast F_krit [N]")
+    ax_curve.set_xlabel("Anzahl Zickzack-Stege $N$")
+    ax_curve.set_ylabel(r"Kritische Mittellast $F_{\mathrm{krit}}$ [N]")
     ax_curve.grid(True, alpha=0.4)
     ax_curve.legend()
 
@@ -319,7 +320,7 @@ def run_interactive(n_folds: int, alpha_deg: float, span_m: float, ecc_mm: float
         ax_prof.set_ylim(-28, 28)
         ax_prof.set_aspect("equal", adjustable="box")
         ax_prof.set_title(
-            f"N = {n_curr} Stege (H = {props['h_mm']:.1f} mm) → I/I_flach = {props['gain']:.0f}x, F_krit = {props['f_crit_n']:.2f} N"
+            f"N = {n_curr} Stege (H = {props['h_mm']:.1f} mm) → $I/I_{{\\mathrm{{flach}}}}$ = {props['gain']:.0f}x, $F_{{\\mathrm{{krit}}}}$ = {props['f_crit_n']:.2f} N"
         )
         ax_prof.set_xlabel("Querschnitt y [mm]")
         ax_prof.set_ylabel("Höhe z [mm]")
